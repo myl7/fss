@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `fss::group::Int<T>`, the two's-complement signed integer group modulo `2^(8 * sizeof(T))` for `T` from `int8_t` to `int64_t`, with the same clamped-block `From`/`Into` encoding as `Uint` and a signed `Value` accessor.
+- `fss::ValidForIntegerGroup<T>`, the shared value-type constraint for `fss::group::Int<T>` and `fss::group::Uint<T>`. It accepts integral types other than `bool`, `char`, and `wchar_t`.
+
 ### Changed
 
 - Python bindings require Python 3.11 or newer so every supported Python version can use the patched filelock dependency.
@@ -17,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `Uint` no longer accepts `bool`, `char`, or `wchar_t` as its storage type. `bool` does not satisfy the group law under the class arithmetic, and `char` and `wchar_t` have implementation-defined signedness, so the accepted specializations depended on the target. Use `uint8_t` through `uint64_t`.
 - Python packaging declares Ninja as a runtime dependency for JIT compilation.
 
 ## [2.0.0] - 2026-11-09

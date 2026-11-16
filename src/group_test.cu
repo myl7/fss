@@ -3,6 +3,7 @@
 #include <random>
 #include <cstdint>
 #include <cstring>
+#include <fss/constraints.cuh>
 #include <fss/group/bytes.cuh>
 #include <fss/group/uint.cuh>
 #include <fss/group/uint128.cuh>
@@ -19,6 +20,25 @@ using Uint64ModGroup = fss::group::Uint<uint64_t, 9223372036854775837ULL>;
 using Uint128Group = fss::group::Uint128<>;
 using Uint128ModGroup =
     fss::group::Uint128<fss::group::Uint128Modulus{.low = 0, .high = uint64_t{1} << 62}>;
+
+template <typename T>
+concept UintElement = requires { typename fss::group::Uint<T>; };
+static_assert(UintElement<uint8_t>);
+static_assert(UintElement<unsigned char>);
+static_assert(UintElement<unsigned int>);
+static_assert(!UintElement<signed char>);
+static_assert(!UintElement<bool>);
+static_assert(!UintElement<char>);
+static_assert(!UintElement<wchar_t>);
+
+static_assert(fss::ValidForIntegerGroup<uint8_t>);
+static_assert(fss::ValidForIntegerGroup<int8_t>);
+static_assert(fss::ValidForIntegerGroup<unsigned char>);
+static_assert(fss::ValidForIntegerGroup<signed char>);
+static_assert(!fss::ValidForIntegerGroup<bool>);
+static_assert(!fss::ValidForIntegerGroup<char>);
+static_assert(!fss::ValidForIntegerGroup<wchar_t>);
+static_assert(!fss::ValidForIntegerGroup<float>);
 
 // Helper to generate a random clamped int4 (LSB of .w cleared).
 static int4 RandomClampedInt4(std::mt19937 &gen) {

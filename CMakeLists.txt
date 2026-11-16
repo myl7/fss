@@ -52,6 +52,10 @@ if(BUILD_TESTING)
     target_link_libraries(group_test GTest::gtest_main fss)
     gtest_discover_tests(group_test)
 
+    add_executable(int_group_test src/int_group_test.cu)
+    target_link_libraries(int_group_test GTest::gtest_main fss)
+    gtest_discover_tests(int_group_test)
+
     add_executable(dpf_test src/dpf_test.cu)
     target_link_libraries(dpf_test GTest::gtest_main fss OpenSSL::Crypto)
     target_compile_options(dpf_test PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:-Xcompiler=-maes,-msse4.2>)

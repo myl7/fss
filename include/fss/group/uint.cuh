@@ -6,6 +6,7 @@
  */
 
 #pragma once
+#include <fss/constraints.cuh>
 #include <fss/group.cuh>
 #include <fss/compat.cuh>
 #include <fss/group/uint128.cuh>
@@ -20,7 +21,7 @@ namespace fss::group {
  * Unsigned integers with arithmetic addition and optional modulo as a group.
  * @ingroup fss_api
  *
- * @tparam T Type to store the value. From uint8_t to uint64_t.
+ * @tparam T Type to store the value. From uint8_t to uint64_t. bool, char, and wchar_t are rejected: bool does not satisfy the group law under the class arithmetic, and the signedness of char and wchar_t is implementation-defined.
  * @tparam mod Modulus, making the group addition defined as $a + b \mod mod$.
  * If 0, use $a + b$ as the group addition, i.e., same as $mod = 2^{sizeof(T) * 8}$.
  *
@@ -35,12 +36,12 @@ namespace fss::group {
 // the whole admitted __uint128_t domain, so the primary body below never
 // instantiates for __uint128_t and keeps no wide arithmetic.
 template <typename T, T mod = 0>
-  requires((std::is_unsigned_v<T> && sizeof(T) <= 8) ||
+  requires((ValidForIntegerGroup<T> && std::is_unsigned_v<T> && sizeof(T) <= 8) ||
       (std::is_same_v<T, __uint128_t> && mod > 0 && mod <= static_cast<__uint128_t>(UINT64_MAX)))
 class Uint {
 #else
 template <typename T, T mod = 0>
-  requires(std::is_unsigned_v<T> && sizeof(T) <= 8)
+  requires(ValidForIntegerGroup<T> && std::is_unsigned_v<T> && sizeof(T) <= 8)
 class Uint {
 #endif
 public:

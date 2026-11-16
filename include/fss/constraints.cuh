@@ -32,4 +32,18 @@ concept ValidForInputBits =
     (std::is_unsigned_v<In> || std::is_same_v<In, __uint128_t>) &&
     in_bits <= sizeof(In) * 8;
 
+/**
+ * Shared value-type constraint for the `Int` and `Uint` groups.
+ *
+ * bool is excluded because it does not satisfy the group law under the class
+ * arithmetic. char and wchar_t are excluded because their signedness is
+ * implementation-defined, so admitting them would make the accepted
+ * specialization depend on the target.
+ * @tparam T Value type.
+ * @ingroup fss_api
+ */
+template <typename T>
+concept ValidForIntegerGroup = std::is_integral_v<T> && !std::is_same_v<T, bool> &&
+    !std::is_same_v<T, char> && !std::is_same_v<T, wchar_t>;
+
 }  // namespace fss
