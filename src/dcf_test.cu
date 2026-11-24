@@ -48,7 +48,7 @@ protected:
   using DcfType = fss::Dcf<kAlphaBits, Group, Prg, uint16_t, pred>;
 
   int4 s0s[2];
-  fss_test::ComponentKey<DcfType> k0, k1;
+  fss_test::ComponentKey<DcfType, uint16_t> k0, k1;
   Prg prg;
 
   DcfTestBase(Prg p) : prg(p) {}
@@ -389,7 +389,7 @@ protected:
   using DcfType = fss::Dcf<kAlphaBits, Group, Prg, uint16_t>;
 
   int4 s0s[2];
-  fss_test::ComponentKey<DcfType> k0, k1;
+  fss_test::ComponentKey<DcfType, uint16_t> k0, k1;
   cuda::std::array<EVP_CIPHER_CTX *, 4> ctxs;
 
   void SetUp() override {
@@ -753,8 +753,8 @@ void CheckDcfGenHalf() {
   FullScheme reference{full_prg};
   int4 seeds[2] = {{1, 3, 5, 6}, {7, 9, 11, 12}};
   int4 beta = {42, 6, 8, 10};
-  fss_test::ComponentKey<Scheme> keys[2];
-  fss_test::ComponentKey<FullScheme> full_keys[2];
+  fss_test::ComponentKey<Scheme, uint8_t> keys[2];
+  fss_test::ComponentKey<FullScheme, uint8_t> full_keys[2];
   fss_test::GenPair(scheme, keys[0], keys[1], seeds, uint8_t{13}, beta);
   fss_test::GenPair(reference, full_keys[0], full_keys[1], seeds, uint8_t{13}, beta);
   EXPECT_EQ(calls.full, 2 * bits);

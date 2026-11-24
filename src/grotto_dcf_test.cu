@@ -18,7 +18,7 @@ protected:
   using GrottoDcfType = fss::GrottoDcf<kAlphaBits, fss::prg::ChaCha<2>, uint16_t>;
 
   int4 s0s[2];
-  fss_test::ComponentKey<GrottoDcfType> k0, k1;
+  fss_test::ComponentKey<GrottoDcfType, uint16_t> k0, k1;
   fss::prg::ChaCha<2> prg;
 
   GrottoDcfChaChaTest() : prg(kNonce0, kNonce1) {}
@@ -97,7 +97,7 @@ TEST_F(GrottoDcfChaChaTest, EdgeAlphaZero) {
   GrottoDcfType dcf{prg};
   constexpr size_t N = 1ULL << kAlphaBits;
 
-  fss_test::ComponentKey<GrottoDcfType> edge_k0, edge_k1;
+  fss_test::ComponentKey<GrottoDcfType, uint16_t> edge_k0, edge_k1;
   fss_test::GenPair(dcf, edge_k0, edge_k1, cuda::std::span<const int4, 2>(s0s, 2),
       static_cast<uint16_t>(0));
 
@@ -118,7 +118,7 @@ TEST_F(GrottoDcfChaChaTest, EdgeAlphaMax) {
   constexpr size_t N = 1ULL << kAlphaBits;
 
   uint16_t alpha_max = static_cast<uint16_t>(N - 1);
-  fss_test::ComponentKey<GrottoDcfType> edge_k0, edge_k1;
+  fss_test::ComponentKey<GrottoDcfType, uint16_t> edge_k0, edge_k1;
   fss_test::GenPair(dcf, edge_k0, edge_k1, cuda::std::span<const int4, 2>(s0s, 2), alpha_max);
 
   auto ys0 = std::make_unique<bool[]>(N);
@@ -144,7 +144,7 @@ void CheckSinglePathSweep() {
   int4 s0s[2] = {{0x11111111, 0x22222222, 0x33333333, 0x44444440},
       {0x55555555, 0x66666666, 0x77777777, static_cast<int>(0x88888880u)}};
   for (uint32_t alpha = 0; alpha < n; ++alpha) {
-    fss_test::ComponentKey<Gdcf> k0, k1;
+    fss_test::ComponentKey<Gdcf, uint8_t> k0, k1;
     fss_test::GenPair(dcf, k0, k1, cuda::std::span<const int4, 2>(s0s, 2), static_cast<uint8_t>(alpha));
     for (uint32_t x = 0; x < n; ++x) {
       bool y0 = fss_test::EvalKey(dcf, false, k0, static_cast<uint8_t>(x));
@@ -218,7 +218,7 @@ void CheckGrottoGenHalf() {
   fss_test::PrgCallCounts calls;
   Scheme scheme{Prg(aes.Backend(), calls)};
   int4 seeds[2] = {{1, 3, 5, 6}, {7, 9, 11, 12}};
-  fss_test::ComponentKey<Scheme> keys[2];
+  fss_test::ComponentKey<Scheme, uint8_t> keys[2];
   fss_test::GenPair(scheme, keys[0], keys[1], seeds, uint8_t{13});
   EXPECT_EQ(calls.full, 2 * bits);
   EXPECT_EQ(calls.half, 0);

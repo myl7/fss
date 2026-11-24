@@ -46,7 +46,7 @@ protected:
   using DpfType = fss::HalfTreeDpf<kAlphaBits, Group, fss_test::CcrBackend<Prg>, uint16_t>;
 
   int4 s0s[2];
-  fss_test::ComponentKey<DpfType> k0, k1;
+  fss_test::ComponentKey<DpfType, uint16_t> k0, k1;
   Prg prg;
   int4 hash_key;
 
@@ -188,7 +188,7 @@ protected:
   using DpfType = fss::HalfTreeDpf<kAlphaBits, Group, fss_test::CcrBackend<Prg>, uint16_t>;
 
   int4 s0s[2];
-  fss_test::ComponentKey<DpfType> k0, k1;
+  fss_test::ComponentKey<DpfType, uint16_t> k0, k1;
   uint8_t aes_key[1][16] = {{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16}};
   int4 hash_key;
 
@@ -336,7 +336,7 @@ protected:
   using DpfType = fss::HalfTreeDpf<1, Group, fss_test::CcrBackend<Prg>, uint8_t>;
 
   int4 s0s[2];
-  fss_test::ComponentKey<DpfType> k0, k1;
+  fss_test::ComponentKey<DpfType, uint8_t> k0, k1;
   Prg prg;
   int4 hash_key;
 
@@ -472,7 +472,7 @@ protected:
   };
 
   int4 s0s[2];
-  fss_test::ComponentKey<DpfType> k0, k1;
+  fss_test::ComponentKey<DpfType, uint16_t> k0, k1;
   Prg prg;
   int4 hash_key;
 
@@ -602,7 +602,7 @@ protected:
   using DpfType = fss::HalfTreeDpf<kAlphaBits, Group, fss_test::CcrBackend<Prg>, uint16_t>;
 
   int4 s0s[2];
-  fss_test::ComponentKey<DpfType> k0, k1;
+  fss_test::ComponentKey<DpfType, uint16_t> k0, k1;
   int4 hash_key;
   cuda::std::array<EVP_CIPHER_CTX *, 1> ctxs;
 

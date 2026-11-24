@@ -58,7 +58,7 @@ protected:
   using DpfType = fss::Dpf<kAlphaBits, Group, Prg, uint16_t>;
 
   int4 s0s[2];
-  fss_test::ComponentKey<DpfType> k0, k1;
+  fss_test::ComponentKey<DpfType, uint16_t> k0, k1;
   Prg prg;
 
   DpfTestBase(Prg p) : prg(p) {}
@@ -180,7 +180,7 @@ protected:
   using DpfType = fss::Dpf<kAlphaBits, Group, Prg, uint16_t>;
 
   int4 s0s[2];
-  fss_test::ComponentKey<DpfType> k0, k1;
+  fss_test::ComponentKey<DpfType, uint16_t> k0, k1;
   cuda::std::array<EVP_CIPHER_CTX *, 2> ctxs;
 
   void SetUp() override {
@@ -332,7 +332,7 @@ protected:
   };
 
   int4 s0s[2];
-  fss_test::ComponentKey<DpfType> k0, k1;
+  fss_test::ComponentKey<DpfType, uint16_t> k0, k1;
   Prg prg;
 
   DpfAesRawTestBase() : prg(kKeys) {}
@@ -452,7 +452,7 @@ protected:
   using DpfType = fss::Dpf<kAlphaBits, Group, Prg, uint16_t>;
 
   int4 s0s[2];
-  fss_test::ComponentKey<DpfType> k0, k1;
+  fss_test::ComponentKey<DpfType, uint16_t> k0, k1;
   uint8_t aes_key[2][16] = {{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16},
       {16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1}};
 
@@ -521,7 +521,7 @@ TEST(DpfSmallDomainTest, EvalAllChaChaBelowBatchDepth) {
 
   int4 b_buf = {static_cast<int>(kBeta & 0xFFFFFFFF), static_cast<int>((kBeta >> 32) & 0xFFFFFFFF),
       static_cast<int>((kBeta >> 64) & 0xFFFFFFFF), static_cast<int>((kBeta >> 96) & 0xFFFFFFFE)};
-  fss_test::ComponentKey<DpfType> k0, k1;
+  fss_test::ComponentKey<DpfType, uint8_t> k0, k1;
   fss_test::GenPair(dpf, k0, k1, cuda::std::span<const int4, 2>(s0s, 2), kAlpha5, b_buf);
 
   constexpr size_t n = 1ULL << 5;
@@ -743,8 +743,8 @@ void CheckDpfGenHalf() {
   FullScheme reference{FullPrg(backend, full_calls)};
   int4 seeds[2] = {{1, 3, 5, 6}, {7, 9, 11, 12}};
   int4 beta = {42, 6, 8, 10};
-  fss_test::ComponentKey<Scheme> keys[2];
-  fss_test::ComponentKey<FullScheme> full_keys[2];
+  fss_test::ComponentKey<Scheme, uint8_t> keys[2];
+  fss_test::ComponentKey<FullScheme, uint8_t> full_keys[2];
   fss_test::GenPair(scheme, keys[0], keys[1], seeds, uint8_t{13}, beta);
   fss_test::GenPair(reference, full_keys[0], full_keys[1], seeds, uint8_t{13}, beta);
   EXPECT_EQ(calls.full, 2 * bits);
@@ -915,7 +915,7 @@ TEST(DpfComponentEval, LargeStrideDepthOne) {
   using Scheme = fss::Dpf<1, BytesGroup, Prg, uint8_t>;
   Scheme scheme{Prg(kNonce0, kNonce1)};
   const uint8_t alpha = 1;
-  fss_test::ComponentKey<Scheme> k0, k1;
+  fss_test::ComponentKey<Scheme, uint8_t> k0, k1;
   fss_test::GenPair(scheme, k0, k1, kComponentSeeds, alpha, kComponentBeta);
 
   // The terminal sits at cws[in_bits*stride], so a legal stride needs real
@@ -950,7 +950,7 @@ TEST(DpfComponentEval, AsymmetricPackedRightControls) {
   using Scheme = fss::Dpf<3, BytesGroup, Prg, uint8_t>;
   Scheme scheme{Prg(kNonce0, kNonce1)};
   const uint8_t alpha = 5;
-  fss_test::ComponentKey<Scheme> k0, k1;
+  fss_test::ComponentKey<Scheme, uint8_t> k0, k1;
   fss_test::GenPair(scheme, k0, k1, kComponentSeeds, alpha, kComponentBeta);
 
   // 110 is not a palindrome, so reading root-order bits backwards is observable.
@@ -1080,14 +1080,14 @@ void CheckComponentEvalBackendCalls() {
     EXPECT_EQ(counts.live, 1);
 
     constexpr uint8_t kX = 3;
-    fss_test::ComponentKey<Scheme> k0, k1;
+    fss_test::ComponentKey<Scheme, uint8_t> k0, k1;
     fss_test::GenPair(scheme, k0, k1, kComponentSeeds, kX, kComponentBeta);
     EXPECT_EQ(counts.live, 1);
     EXPECT_EQ(counts.full, 2 * bits);
     EXPECT_EQ(counts.half, 0);
 
     const cuda::std::span<const int4> key_span(k0.cws,
-        fss_test::ComponentKey<Scheme>::kCwWords);
+        fss_test::ComponentKey<Scheme, uint8_t>::kCwWords);
     std::vector<int4> cw_s(static_cast<size_t>(bits) + 1, kComponentSentinel);
     uint8_t packed_tr = static_cast<uint8_t>(k0.tr);
     for (int i = bits; i < 8; ++i) packed_tr |= static_cast<uint8_t>(1u << i);
@@ -2066,10 +2066,10 @@ TEST(DpfCwsTest, WideInputRange) {
   const __uint128_t first = (__uint128_t{1} << 100) + 3;
   const __uint128_t last = first + 12;
   constexpr size_t kCount = 13;
-  fss_test::ComponentKey<Scheme> k0, k1;
+  fss_test::ComponentKey<Scheme, __uint128_t> k0, k1;
   fss_test::GenPair(scheme, k0, k1, kComponentSeeds, alpha, kComponentBeta);
   const cuda::std::span<const int4> dense(k0.cws,
-      fss_test::ComponentKey<Scheme>::kCwWords);
+      fss_test::ComponentKey<Scheme, __uint128_t>::kCwWords);
 
   for (const size_t stride : {size_t{1}, size_t{3}}) {
     std::vector<int4> cws(128 * stride + 1, kComponentSentinel);
@@ -2322,10 +2322,10 @@ void CheckDpfSplitGpuLaunches() {
   const uint16_t alpha = 107;
   constexpr size_t kStride = 2;
 
-  fss_test::ComponentKey<Scheme> k0, k1;
+  fss_test::ComponentKey<Scheme, uint16_t> k0, k1;
   fss_test::GenPair(scheme, k0, k1, cuda::std::span<const int4, 2>(seeds, 2), alpha, beta);
   const cuda::std::span<const int4> dense(k0.cws,
-      fss_test::ComponentKey<Scheme>::kCwWords);
+      fss_test::ComponentKey<Scheme, uint16_t>::kCwWords);
 
   std::vector<int4> cws((kBits + 1) * kStride + 2, kComponentSentinel);
   uint16_t tr = 0;

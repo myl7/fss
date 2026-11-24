@@ -202,7 +202,7 @@ TEST(IntGroupDpf, SumsToSignedBetaAtAlpha) {
   const int4 b_buf = BoundaryBlock(0x9c);
 
   Scheme dpf{Prg{0x12345678, static_cast<int>(0x9abcdef0u)}};
-  fss_test::ComponentKey<Scheme> k0, k1;
+  fss_test::ComponentKey<Scheme, uint8_t> k0, k1;
   fss_test::GenPair(dpf, k0, k1, cuda::std::span<const int4, 2>(s0s, 2), kAlpha, b_buf);
 
   for (uint8_t x = 0; x < 16; ++x) {

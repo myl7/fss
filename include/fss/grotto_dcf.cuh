@@ -109,8 +109,6 @@ public:
   /// Seed-component count Gen() writes at stride 1: in_bits layers plus the terminal.
   static constexpr int kCwCount = in_bits + 1;
 
-  using Input = In;  ///< The caller-facing input-domain type.
-
   /**
    * Configure the pseudorandom generator.
    *

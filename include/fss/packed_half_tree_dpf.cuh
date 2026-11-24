@@ -164,8 +164,6 @@ public:
   /// Seed-component count Gen() writes at stride 1: kDepth levels plus the packed-output terminal.
   static constexpr int kCwCount = kDepth + 1;
 
-  using Input = In;  ///< The caller-facing input-domain type.
-
   /**
    * Configure the CCR hash and public instance seed S.
    *

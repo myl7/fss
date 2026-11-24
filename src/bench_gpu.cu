@@ -487,7 +487,7 @@ static void CheckVdpfGpuKeySample(benchmark::State &state, const char *row, cons
     CUDA_CHECK(cudaMemcpy(&y_gpu, d_ys + tid, sizeof(int4), cudaMemcpyDeviceToHost));
     CUDA_CHECK(cudaMemcpy(&hash_gpu, d_hashes + tid, sizeof(hash_gpu), cudaMemcpyDeviceToHost));
 
-    fss_test::ComponentKey<Vdpf> k0, k1;
+    fss_test::ComponentKey<Vdpf, uint> k0, k1;
     int4 seeds[2] = {data.h_seeds[tid * 2], data.h_seeds[tid * 2 + 1]};
     if (fss_test::GenPair(vdpf, k0, k1, cuda::std::span<const int4, 2>(seeds, 2), data.h_alphas[tid],
             data.h_betas[tid]) != 0) {
@@ -566,7 +566,7 @@ static void CheckDpfEvalAllGpuSample(benchmark::State &state, const char *row, c
     CUDA_CHECK(cudaMemcpy(&tr, d_trs + k, sizeof(tr), cudaMemcpyDeviceToHost));
     CUDA_CHECK(cudaMemcpy(&s0, d_s0s + k, sizeof(int4), cudaMemcpyDeviceToHost));
 
-    fss_test::ComponentKey<DpfType> k0, k1;
+    fss_test::ComponentKey<DpfType, uint> k0, k1;
     int4 seeds[2] = {data.h_seeds[k * 2], data.h_seeds[k * 2 + 1]};
     fss_test::GenPair(dpf, k0, k1, cuda::std::span<const int4, 2>(seeds, 2), data.h_alphas[k], data.h_betas[k]);
     if (!SameBlock(s0, seeds[0])) {
@@ -1091,7 +1091,7 @@ __global__ void PackedHalfTreeDpfGenKernel(
   fss::PackedHalfTreeDpf<in_bits, out_bits, fss_test::CcrBackend<fss_test::TestCcrHash>, uint> dpf{fss_test::Ccr(prg), kHalfTreeHashKeyHost};
 
   using Scheme = fss::PackedHalfTreeDpf<in_bits, out_bits, fss_test::CcrBackend<fss_test::TestCcrHash>, uint>;
-  fss_test::ComponentKey<Scheme> k0, k1;
+  fss_test::ComponentKey<Scheme, uint> k0, k1;
   int4 s0s[2] = {seeds[tid * 2], seeds[tid * 2 + 1]};
   fss_test::GenPair(dpf, k0, k1, cuda::std::span<const int4, 2>(s0s), alphas[tid], betas[tid]);
   for (int i = 0; i <= Scheme::kDepth; ++i) cws[tid * (Scheme::kDepth + 1) + i] = k0.cws[i];
@@ -1194,7 +1194,7 @@ static void BM_VdpfEvalAllMerkleGpu(benchmark::State &state) {
   };
   uint alpha = 42;
   int4 beta = {7, 0, 0, 0};
-  fss_test::ComponentKey<Vdpf> k0, k1;
+  fss_test::ComponentKey<Vdpf, uint> k0, k1;
   if (fss_test::GenPair(vdpf, k0, k1, cuda::std::span<int4, 2>(s0s, 2), alpha, beta) != 0) {
     fprintf(stderr, "vdpf gen retry condition hit for fixed seeds\n");
     exit(1);
@@ -1562,7 +1562,7 @@ static void BM_GrottoDcfPreprocessGpu(benchmark::State &state) {
       {0x55555555, 0x66666666, 0x77777777, static_cast<int>(0x88888880u)},
   };
   uint alpha = 42;
-  fss_test::ComponentKey<GdcfType> k0, k1;
+  fss_test::ComponentKey<GdcfType, uint> k0, k1;
   fss_test::GenPair(dcf, k0, k1, cuda::std::span<const int4, 2>(s0s), alpha);
 
   int4 *d_cws;
@@ -1601,7 +1601,7 @@ static void BM_GrottoDcfEvalAllGpu(benchmark::State &state) {
       {0x55555555, 0x66666666, 0x77777777, static_cast<int>(0x88888880u)},
   };
   uint alpha = 42;
-  fss_test::ComponentKey<GdcfType> k0, k1;
+  fss_test::ComponentKey<GdcfType, uint> k0, k1;
   fss_test::GenPair(dcf, k0, k1, cuda::std::span<const int4, 2>(s0s), alpha);
 
   int4 *d_cws;

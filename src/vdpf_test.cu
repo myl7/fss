@@ -32,7 +32,7 @@ protected:
   using VdpfType = fss::Vdpf<kAlphaBits, Group, Prg, XorHash, Hash, uint16_t>;
 
   int4 s0s[2];
-  fss_test::ComponentKey<VdpfType> k0, k1;
+  fss_test::ComponentKey<VdpfType, uint16_t> k0, k1;
   Prg prg;
   int4 hash_iv[2] = {{0x11111111, 0x22222222, 0x33333333, 0x44444444},
       {0x55555555, 0x66666666, 0x77777777, static_cast<int>(0x88888888u)}};
@@ -998,7 +998,7 @@ TEST(VdpfRangeMerkle, CpuDefaultDepthUsesCallerForAllBackends) {
   MerkleRangeObservedHash xor_hash{fss::hash::Blake3{iv}, &xor_execution};
   MerkleRangeObservedHash hash{fss::hash::Blake3{iv}, &hash_execution};
   Scheme scheme{prg, xor_hash, hash};
-  fss_test::ComponentKey<Scheme> keys[2];
+  fss_test::ComponentKey<Scheme, uint16_t> keys[2];
   const int4 seeds[2] = {{11, 22, 33, 44}, {55, 66, 77, 88}};
   ASSERT_EQ(fss_test::GenPair(scheme, keys[0], keys[1], seeds, 42, int4{42, 12, 24, 36}), 0);
   std::vector<int4> ys(65);
@@ -1111,8 +1111,8 @@ void CheckVdpfGenHalf() {
   FullScheme reference{FullPrg(aes.Backend(), full_calls), hash, hash};
   int4 seeds[2] = {{1, 3, 5, 6}, {7, 9, 11, 12}};
   int4 beta = {42, 6, 8, 10};
-  fss_test::ComponentKey<Scheme> keys[2];
-  fss_test::ComponentKey<FullScheme> full_keys[2];
+  fss_test::ComponentKey<Scheme, uint8_t> keys[2];
+  fss_test::ComponentKey<FullScheme, uint8_t> full_keys[2];
   ASSERT_EQ(fss_test::GenPair(scheme, keys[0], keys[1], seeds, uint8_t{13}, beta), 0);
   ASSERT_EQ(fss_test::GenPair(reference, full_keys[0], full_keys[1], seeds, uint8_t{13}, beta), 0);
   EXPECT_EQ(calls.full, 2 * bits);

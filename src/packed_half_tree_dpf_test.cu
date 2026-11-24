@@ -32,7 +32,7 @@ protected:
   static constexpr uint64_t kMaxBeta = OutBits == 64 ? ~0ULL : (1ULL << OutBits) - 1;
 
   int4 s0s[2];
-  fss_test::ComponentKey<DpfType> k0, k1;
+  fss_test::ComponentKey<DpfType, uint16_t> k0, k1;
   Prg prg;
   int4 hash_key;
 
@@ -237,7 +237,7 @@ protected:
   static constexpr uint64_t kMaxBeta = 1;
 
   int4 s0s[2];
-  fss_test::ComponentKey<DpfType> k0, k1;
+  fss_test::ComponentKey<DpfType, uint16_t> k0, k1;
   uint8_t aes_key[1][16] = {{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16}};
   // Aes128Soft borrows these tables, including after MakePrg() returns.
   uint32_t te0[256];
@@ -332,7 +332,7 @@ protected:
   static_assert(DpfType::kDepth == 1);
 
   int4 s0s[2];
-  fss_test::ComponentKey<DpfType> k0, k1;
+  fss_test::ComponentKey<DpfType, In> k0, k1;
   Prg prg;
   int4 hash_key;
 
@@ -397,7 +397,7 @@ protected:
   static constexpr uint64_t kMaxBeta = 1;
 
   int4 s0s[2];
-  fss_test::ComponentKey<DpfType> k0, k1;
+  fss_test::ComponentKey<DpfType, uint16_t> k0, k1;
   uint8_t aes_key[1][16] = {{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16}};
   int4 hash_key;
 
@@ -534,7 +534,7 @@ protected:
     int4 zero = {0, 0, 0, 0};
 
     for (size_t alpha = 0; alpha < n; ++alpha) {
-      fss_test::ComponentKey<DpfType> k0, k1;
+      fss_test::ComponentKey<DpfType, In> k0, k1;
       fss_test::GenPair(dpf, k0, k1, cuda::std::span<const int4, 2>(s0s, 2), static_cast<In>(alpha), kMaxBeta);
 
       fss_test::EvalAllKey(dpf, false, k0, cuda::std::span<int4>(ys0, blocks));
@@ -589,7 +589,7 @@ protected:
   static constexpr uint64_t kMaxBeta = 1;
 
   int4 s0s[2];
-  fss_test::ComponentKey<DpfType> k0, k1;
+  fss_test::ComponentKey<DpfType, uint16_t> k0, k1;
   int4 hash_key;
   cuda::std::array<EVP_CIPHER_CTX *, 1> ctxs;
 

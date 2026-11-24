@@ -154,7 +154,7 @@ __host__ __device__ auto Data(Buffer &buffer) {
 // correction words plus packed control bits. Schemes whose Cw carries no
 // right-control bit (PackedHalfTreeDpf, HalfTreeGrottoDcf) leave tr zero.
 // cs exists in every fixture and only the verifiable schemes write it.
-template <typename Scheme, typename In = typename Scheme::Input>
+template <typename Scheme, typename In>
 struct ComponentKey {
   static constexpr size_t kCwWords = static_cast<size_t>(Scheme::kCwCount);
   int4 cws[kCwWords];

@@ -96,8 +96,8 @@ void CheckConfiguredPackers() {
   Dpf dpf{dpf_prg};
   auto half_hash = fss_test::TestCcrHash{1, 2};
   Half half{half_hash, kHashKey};
-  fss_test::ComponentKey<Dpf> dk0, dk1;
-  fss_test::ComponentKey<Half> hk0, hk1;
+  fss_test::ComponentKey<Dpf, uint16_t> dk0, dk1;
+  fss_test::ComponentKey<Half, uint16_t> hk0, hk1;
   fss_test::GenPair(dpf, dk0, dk1, kSeeds, 107, kBeta);
   fss_test::GenPair(half, hk0, hk1, kSeeds, 107, kBeta);
   // Packing selects the same explicit scheme configuration as key generation.
@@ -123,8 +123,8 @@ TEST(ReleaseCompatibility, RawDpfAndDcfKeepSplitOutputsAndOrder) {
   Dcf dcf{fss::prg::ChaCha<4>{1, 2}};
   int4 dcws[9], ccws[9], ccvws[9];
   uint16_t dtr = 0, ctr = 0;
-  fss_test::ComponentKey<Dpf> dk0, dk1;
-  fss_test::ComponentKey<Dcf> ck0, ck1;
+  fss_test::ComponentKey<Dpf, uint16_t> dk0, dk1;
+  fss_test::ComponentKey<Dcf, uint16_t> ck0, ck1;
   dpf.Gen(cuda::std::span<int4>(dcws, 9), dtr, kSeeds, 107, kBeta);
   dcf.Gen(cuda::std::span<int4>(ccws, 9), cuda::std::span<int4>(ccvws, 9), ctr, kSeeds, 107, kBeta);
   fss_test::GenPair(dpf, dk0, dk1, kSeeds, 107, kBeta);
@@ -147,7 +147,7 @@ TEST(ReleaseCompatibility, RawHalfTreeAndCallerOwnedGrotto) {
   using Half = fss::HalfTreeDpf<8, Bytes, fss_test::CcrBackend<fss_test::TestCcrHash>, uint16_t>;
   auto half_hash = fss_test::TestCcrHash{1, 2};
   Half half{half_hash, kHashKey};
-  fss_test::ComponentKey<Half> k0, k1;
+  fss_test::ComponentKey<Half, uint16_t> k0, k1;
   int4 cws[9];
   uint16_t tr = 0;
   half.Gen(cuda::std::span<int4>(cws, 9), tr, kSeeds, 107, kBeta);
@@ -162,7 +162,7 @@ TEST(ReleaseCompatibility, RawHalfTreeAndCallerOwnedGrotto) {
   Grotto grotto{fss::prg::ChaCha<2>{1, 2}};
   int4 gcws[9];
   uint16_t gtr = 0;
-  fss_test::ComponentKey<Grotto> g0, g1;
+  fss_test::ComponentKey<Grotto, uint16_t> g0, g1;
   grotto.Gen(cuda::std::span<int4>(gcws, 9), gtr, kSeeds, 107);
   fss_test::GenPair(grotto, g0, g1, kSeeds, 107);
   ExpectSplitKey(gcws, nullptr, gtr, g0.cws, nullptr, g0.tr, 9);
@@ -181,7 +181,7 @@ TEST(ReleaseCompatibility, RawVdpfPreservesChainProofAndConstSeeds) {
   using Hash = fss::hash::Blake3;
   using Scheme = fss::Vdpf<8, Bytes, fss::prg::ChaCha<2>, Hash, Hash, uint16_t>;
   Scheme scheme{fss::prg::ChaCha<2>{1, 2}, Hash{kIv}, Hash{kIv}};
-  fss_test::ComponentKey<Scheme> k0, k1;
+  fss_test::ComponentKey<Scheme, uint16_t> k0, k1;
   int4 cws[9];
   uint16_t tr = 0;
   cuda::std::array<int4, 4> cs;

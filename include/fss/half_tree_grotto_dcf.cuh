@@ -103,7 +103,6 @@ public:
    * @param hash Unary CCR hash backend used throughout generation and evaluation.
    * @param instance_seed Uniformly sampled public seed S, fixed for this instance.
    */
-  using Input = In;  ///< The caller-facing input-domain type.
   __host__ __device__ explicit HalfTreeGrottoDcf(Hash hash, int4 instance_seed);
 
   /**
