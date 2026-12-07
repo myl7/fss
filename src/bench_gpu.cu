@@ -260,7 +260,7 @@ __global__ void VdpfGenKernel(int4 *cws, uint *trs, cuda::std::array<int4, 4> *c
   fss::hash::Blake3 hash{cuda::std::span<const int4, 2>(kBlake3Iv)};
   VdpfType<in_bits, Group> vdpf{prg, xor_hash, hash};
 
-  fss_test::ComponentKey<VdpfType<in_bits, Group>> k0, k1;
+  fss_test::ComponentKey<VdpfType<in_bits, Group>, uint> k0, k1;
   int4 s0s_arr[2] = {seeds[tid * 2], seeds[tid * 2 + 1]};
   cuda::std::span<int4, 2> s0s(s0s_arr);
   int ret = fss_test::GenPair(vdpf, k0, k1, s0s, alphas[tid], betas[tid]);
@@ -306,7 +306,7 @@ __global__ void VdpfEvalKernel(int4 *ys, cuda::std::array<int4, 4> *hashes, bool
   fss::hash::Blake3 hash{cuda::std::span<const int4, 2>(kBlake3Iv)};
   VdpfType<in_bits, Group> vdpf{prg, xor_hash, hash};
 
-  fss_test::ComponentKey<VdpfType<in_bits, Group>> key;
+  fss_test::ComponentKey<VdpfType<in_bits, Group>, uint> key;
   key.s0 = seeds[tid];
   for (int i = 0; i <= in_bits; ++i) key.cws[i] = cws[tid * (in_bits + 1) + i];
   key.tr = trs[tid];
@@ -332,7 +332,7 @@ __global__ void HalfTreeDpfGenKernel(
   fss_test::TestCcrHash prg(0x12345678, static_cast<int>(0x9abcdef0u));
   HtDpfType<in_bits, Group> dpf{fss_test::Ccr(prg), kHalfTreeHashKeyHost};
 
-  fss_test::ComponentKey<HtDpfType<in_bits, Group>> k0, k1;
+  fss_test::ComponentKey<HtDpfType<in_bits, Group>, uint> k0, k1;
   int4 s0s[2] = {seeds[tid * 2], seeds[tid * 2 + 1]};
   fss_test::GenPair(dpf, k0, k1, cuda::std::span<const int4, 2>(s0s), alphas[tid], betas[tid]);
   for (int i = 0; i <= in_bits; ++i) cws[tid * (in_bits + 1) + i] = k0.cws[i];
@@ -363,7 +363,7 @@ __global__ void HalfTreeDpfEvalKernel(int4 *ys, bool party, const int4 *seeds,
   fss_test::TestCcrHash prg(0x12345678, static_cast<int>(0x9abcdef0u));
   HtDpfType<in_bits, Group> dpf{fss_test::Ccr(prg), kHalfTreeHashKeyHost};
 
-  fss_test::ComponentKey<HtDpfType<in_bits, Group>> key;
+  fss_test::ComponentKey<HtDpfType<in_bits, Group>, uint> key;
   key.s0 = seeds[tid];
   for (int i = 0; i <= in_bits; ++i) key.cws[i] = cws[tid * (in_bits + 1) + i];
   key.tr = trs[tid];
