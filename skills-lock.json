@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "myl7-scoped-commit-msg": {
+      "commit": "b5e521ae0a181fa79015bd55d8a67e3c64b82ce9",
+      "computedHash": "f99093026fa6b0edc27e89e8889c779ed19a81daf96b8693df35a8b326a1551f",
+      "skillPath": "myl7-scoped-commit-msg/SKILL.md",
+      "source": "myl7/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

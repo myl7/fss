@@ -16,7 +16,7 @@
 - Leave a confirmed false-alarm warning in place and explain it in a comment at
   the site. Never silence it with a suppression that is not tied to that one
   diagnostic, such as `#pragma nv_exec_check_disable`.
-- Write commit messages per the commit-msg skill in `.agents/skills/commit-msg`.
+- Write commit messages per the myl7-scoped-commit-msg skill in `.agents/skills/myl7-scoped-commit-msg`.
   Recommend a repo scope only for a recurring module with a real code boundary —
   a directory or namespace that many future commits touch — never for an
   execution path or an area one or two commits cover (gpu was rejected on this
