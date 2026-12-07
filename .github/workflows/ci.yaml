@@ -62,7 +62,8 @@ jobs:
           CXX: ${{ matrix.cxx }}
           CUDAHOSTCXX: ${{ matrix.cxx }}
         run: |
-          cmake --build build -j
+          # Bound concurrent nvcc processes to fit the hosted runner's memory.
+          cmake --build build --parallel 2
 
       - name: Test
         run: |
