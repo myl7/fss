@@ -122,18 +122,18 @@ Public Types</h2></td></tr>
 <tr class="memitem:a6ddda3f347f47378f3ecd0675b6077e3" id="r_a6ddda3f347f47378f3ecd0675b6077e3"><td class="memItemLeft" align="right" valign="top"><a id="a6ddda3f347f47378f3ecd0675b6077e3" name="a6ddda3f347f47378f3ecd0675b6077e3"></a>
 using&#160;</td><td class="memItemRight" valign="bottom"><b>Cw</b> = typename DpfType::Cw</td></tr>
 <tr class="memdesc:a6ddda3f347f47378f3ecd0675b6077e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Correction word type of the packed Half-Tree DPF. <br /></td></tr>
-<tr class="memitem:a2d642bdf6ed470ed00e4fd96177ef924" id="r_a2d642bdf6ed470ed00e4fd96177ef924"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2d642bdf6ed470ed00e4fd96177ef924">Input</a> = In</td></tr>
-<tr class="memdesc:a2d642bdf6ed470ed00e4fd96177ef924"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configure the CCR hash and public instance seed S.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr class="memitem:a4874f7781a896f5d30dd5a22535ae612" id="r_a4874f7781a896f5d30dd5a22535ae612"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4874f7781a896f5d30dd5a22535ae612">HalfTreeGrottoDcf</a> (Hash hash, int4 instance_seed)</td></tr>
+<tr class="memdesc:a4874f7781a896f5d30dd5a22535ae612"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configure the CCR hash and public instance seed S.  <br /></td></tr>
 <tr class="memitem:a83a2f7a67368add55d27cdbde3603768" id="r_a83a2f7a67368add55d27cdbde3603768"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a83a2f7a67368add55d27cdbde3603768">Gen</a> (cuda::std::span&lt; int4 &gt; cws, cuda::std::span&lt; const int4, 2 &gt; s0s, In a, size_t stride=1)</td></tr>
 <tr class="memdesc:a83a2f7a67368add55d27cdbde3603768"><td class="mdescLeft">&#160;</td><td class="mdescRight">Key generation method for split Cws.  <br /></td></tr>
 <tr class="memitem:ae193fc71d9a0d25684da135ca63995c0" id="r_ae193fc71d9a0d25684da135ca63995c0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae193fc71d9a0d25684da135ca63995c0">Eval</a> (bool b, int4 s0, cuda::std::span&lt; const int4 &gt; cws, In x, size_t stride=1)</td></tr>
 <tr class="memdesc:ae193fc71d9a0d25684da135ca63995c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluation method for split Cws, see "Evaluation" in the file details.  <br /></td></tr>
 <tr class="memitem:a78c117d16cf624420601fa7f2626136e" id="r_a78c117d16cf624420601fa7f2626136e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a78c117d16cf624420601fa7f2626136e">Preprocess</a> (bool b, int4 s0, cuda::std::span&lt; const int4 &gt; cws, int4 blocks[], bool p[], int par_depth=0, size_t stride=1)</td></tr>
 <tr class="memdesc:a78c117d16cf624420601fa7f2626136e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build packed leaves and their parity tree from split Cws.  <br /></td></tr>
-<tr class="memitem:ad4c673161a13324fe2b6621c5454ffe5" id="r_ad4c673161a13324fe2b6621c5454ffe5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classfss_1_1OwnedPackedParityTree.html">OwnedPackedParityTree</a>&lt; HalfTreeGrottoDcf &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad4c673161a13324fe2b6621c5454ffe5">PreprocessOwned</a> (bool b, int4 s0, cuda::std::span&lt; const int4 &gt; cws, int par_depth=0, size_t stride=1)</td></tr>
+<tr class="memitem:ad4c673161a13324fe2b6621c5454ffe5" id="r_ad4c673161a13324fe2b6621c5454ffe5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classfss_1_1OwnedPackedParityTree.html">OwnedPackedParityTree</a>&lt; <a class="el" href="#a4874f7781a896f5d30dd5a22535ae612">HalfTreeGrottoDcf</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad4c673161a13324fe2b6621c5454ffe5">PreprocessOwned</a> (bool b, int4 s0, cuda::std::span&lt; const int4 &gt; cws, int par_depth=0, size_t stride=1)</td></tr>
 <tr class="memdesc:ad4c673161a13324fe2b6621c5454ffe5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocate and populate packed leaves and their parity tree from split Cws.  <br /></td></tr>
 <tr class="memitem:a8f2634141c77d44d02c0eed05ce347cc" id="r_a8f2634141c77d44d02c0eed05ce347cc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8f2634141c77d44d02c0eed05ce347cc">EvalAll</a> (bool b, int4 s0, cuda::std::span&lt; const int4 &gt; cws, bool ys[], int par_depth=0, size_t stride=1)</td></tr>
 <tr class="memdesc:a8f2634141c77d44d02c0eed05ce347cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate all comparison shares from split Cws on the host.  <br /></td></tr>
@@ -175,33 +175,49 @@ requires (ValidForInputBits&lt;In, in_bits&gt; &amp;&amp; <a class="el" href="co
 class fss::HalfTreeGrottoDcf&lt; in_bits, Hash, In &gt;</div><p>2-party DCF scheme over F2 from the packed Half-Tree DPF (Grotto construction). </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">in_bits</td><td><a class="el" href="#a2d642bdf6ed470ed00e4fd96177ef924" title="Configure the CCR hash and public instance seed S.">Input</a> domain bit size. Must exceed 7, the levels a 1-bit output block covers. </td></tr>
+    <tr><td class="paramname">in_bits</td><td>Input domain bit size. Must exceed 7, the levels a 1-bit output block covers. </td></tr>
     <tr><td class="paramname">Hash</td><td>Unary CCR hash backend. See <a class="el" href="conceptCcrHashable.html" title="Circular-correlation-robust (CCR) hash interface for HalfTree schemes.">CcrHashable</a> and <a class="el" href="classfss_1_1PackedHalfTreeDpf.html" title="2-party DPF scheme with packed sub-128-bit outputs, using the Half-Tree construction.">PackedHalfTreeDpf</a>. </td></tr>
     <tr><td class="paramname">In</td><td>Type for the input domain. From uint8_t to __uint128_t.</td></tr>
   </table>
   </dd>
 </dl>
 <p><a class="el" href="#a83a2f7a67368add55d27cdbde3603768" title="Key generation method for split Cws.">Gen()</a> and scalar <a class="el" href="#ae193fc71d9a0d25684da135ca63995c0" title="Evaluation method for split Cws, see &quot;Evaluation&quot; in the file details.">Eval()</a> are callable from host and device when the backend supports the execution space and all accessed storage is accessible there. <a class="el" href="#a78c117d16cf624420601fa7f2626136e" title="Build packed leaves and their parity tree from split Cws.">Preprocess()</a> and both <a class="el" href="#a8f2634141c77d44d02c0eed05ce347cc" title="Evaluate all comparison shares from split Cws on the host.">EvalAll()</a> overloads are host operations. For N = 2^in_bits and B = N/128, preprocessing stores B packed leaf blocks and a parity tree of 2*B-1 bool entries over whole blocks. Tree queries use O(kDepth) XOR operations and no hash calls. Raw scalar <a class="el" href="#ae193fc71d9a0d25684da135ca63995c0" title="Evaluation method for split Cws, see &quot;Evaluation&quot; in the file details.">Eval()</a> and the leaf-prefix route can give different individual shares. Both parties must use the same route. Raw <a class="el" href="#a8f2634141c77d44d02c0eed05ce347cc" title="Evaluate all comparison shares from split Cws on the host.">EvalAll()</a> and preprocessed evaluation use the same leaf-prefix route and give identical shares. </p>
-</div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
-<a id="a2d642bdf6ed470ed00e4fd96177ef924" name="a2d642bdf6ed470ed00e4fd96177ef924"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2d642bdf6ed470ed00e4fd96177ef924">&#9670;&#160;</a></span>Input</h2>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a4874f7781a896f5d30dd5a22535ae612" name="a4874f7781a896f5d30dd5a22535ae612"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4874f7781a896f5d30dd5a22535ae612">&#9670;&#160;</a></span>HalfTreeGrottoDcf()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;int in_bits, typename Hash, typename In = uint&gt; </div>
+template&lt;int in_bits, typename Hash, typename In&gt; <br />
+requires (ValidForInputBits&lt;In, in_bits&gt; &amp;&amp; <a class="el" href="conceptCcrHashable.html">CcrHashable</a>&lt;Hash&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="classfss_1_1HalfTreeGrottoDcf.html">fss::HalfTreeGrottoDcf</a>&lt; in_bits, Hash, In &gt;::Input = In</td>
+          <td class="memname"><a class="el" href="classfss_1_1HalfTreeGrottoDcf.html">fss::HalfTreeGrottoDcf</a>&lt; in_bits, Hash, In &gt;::HalfTreeGrottoDcf </td>
+          <td>(</td>
+          <td class="paramtype">Hash</td>          <td class="paramname"><span class="paramname"><em>hash</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int4</td>          <td class="paramname"><span class="paramname"><em>instance_seed</em></span>&#160;)</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Configure the CCR hash and public instance seed S. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">hash</td><td>Unary CCR hash backend used throughout generation and evaluation. </td></tr>
-    <tr><td class="paramname">instance_seed</td><td>Uniformly sampled public seed S, fixed for this instance. The caller-facing input-domain type. </td></tr>
+    <tr><td class="paramname">instance_seed</td><td>Uniformly sampled public seed S, fixed for this instance. </td></tr>
   </table>
   </dd>
 </dl>
@@ -568,7 +584,7 @@ requires (in_bits &lt; sizeof(size_t) * 8)</div>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondition</dt><dd><a class="el" href="#a2d642bdf6ed470ed00e4fd96177ef924" title="Configure the CCR hash and public instance seed S.">Input</a> and output buffers remain valid until queued work completes. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>Input and output buffers remain valid until queued work completes. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>The first immediate CUDA failure, including allocation or release. Invalid buffers/counts return cudaErrorInvalidValue. Work is asynchronous. </dd></dl>
 
 </div>
@@ -816,7 +832,7 @@ requires (ValidForInputBits&lt;In, in_bits&gt; &amp;&amp; <a class="el" href="co
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classfss_1_1OwnedPackedParityTree.html">OwnedPackedParityTree</a>&lt; HalfTreeGrottoDcf&lt; in_bits, Hash, In &gt; &gt; <a class="el" href="classfss_1_1HalfTreeGrottoDcf.html">fss::HalfTreeGrottoDcf</a>&lt; in_bits, Hash, In &gt;::PreprocessOwned </td>
+          <td class="memname"><a class="el" href="classfss_1_1OwnedPackedParityTree.html">OwnedPackedParityTree</a>&lt; <a class="el" href="#a4874f7781a896f5d30dd5a22535ae612">HalfTreeGrottoDcf</a>&lt; in_bits, Hash, In &gt; &gt; <a class="el" href="classfss_1_1HalfTreeGrottoDcf.html">fss::HalfTreeGrottoDcf</a>&lt; in_bits, Hash, In &gt;::PreprocessOwned </td>
           <td>(</td>
           <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
         </tr>

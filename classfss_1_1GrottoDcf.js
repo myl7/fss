@@ -1,7 +1,6 @@
 var classfss_1_1GrottoDcf =
 [
     [ "Cw", "classfss_1_1GrottoDcf.html#af55817f99dc87d4658b9dc9cc192ea2c", null ],
-    [ "Input", "classfss_1_1GrottoDcf.html#a447f930ce148e075600adaf7f2805328", null ],
     [ "GrottoDcf", "classfss_1_1GrottoDcf.html#a57e69d1e9feeec6a272de5f9831c67b6", null ],
     [ "Eval", "classfss_1_1GrottoDcf.html#a2d10b98cecfdb4b98b61a0826ecf406a", null ],
     [ "EvalAll", "classfss_1_1GrottoDcf.html#a3edc7f9112c77f23f7dd700d99cfbf3c", null ],

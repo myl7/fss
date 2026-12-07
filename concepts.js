@@ -1,7 +1,8 @@
 var concepts =
 [
     [ "fss", null, [
-      [ "ValidForInputBits", "conceptfss_1_1ValidForInputBits.html", null ]
+      [ "ValidForInputBits", "conceptfss_1_1ValidForInputBits.html", null ],
+      [ "ValidForIntegerGroup", "conceptfss_1_1ValidForIntegerGroup.html", null ]
     ] ],
     [ "CcrHashable", "conceptCcrHashable.html", null ],
     [ "Groupable", "conceptGroupable.html", null ],

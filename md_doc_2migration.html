@@ -108,13 +108,13 @@ $(function(){initNavTree('md_doc_2migration.html','',''); });
   <div class="headertitle"><div class="title">Migration guide </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md95"></a></p>
+<div class="textblock"><p><a class="anchor" id="autotoc_md96"></a></p>
 <p>This guide is for C++ callers. Python code is out of scope. The newest migration is listed first. To upgrade from v1.2.0 to v2.0.0, first follow <a class="el" href="#v120-to-v130">v1.2.0 to v1.3.0</a>, then <a class="el" href="#v130-to-v200">v1.3.0 to v2.0.0</a>.</p>
 <p><a class="anchor" id="v130-to-v200"></a></p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md96"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md97"></a>
 v1.3.0 to v2.0.0</h1>
 <p>This section is for callers of v1.3.0. It lists the v1.3.0 declarations that still compile, the ones that are gone, and the current API to move each one to.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md97"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md98"></a>
 Keep compiling with the compatibility switch</h2>
 <p>The numeric macro <span class="tt">FSS_ENABLE_V1_COMPAT</span> controls a compatibility layer for the v1.3.0 API. The default 1 keeps the layer on. Define the macro to the same value in every translation unit of a program, including the ones that only include FSS headers indirectly. The scheme classes gain or lose members with the macro, so mixed settings create distinct class definitions and violate the one-definition rule. Define <span class="tt">FSS_ENABLE_V1_COMPAT=0</span> to compile against the current API only.</p>
 <p>With the switch on, the following v1.3.0 declarations are available again. Every entry carries the standard <span class="tt">[[deprecated]]</span> attribute naming its current replacement.</p>
@@ -126,10 +126,10 @@ Keep compiling with the compatibility switch</h2>
 </ul>
 <p>The restored entries convert to the current component API internally, so they follow the current protocol. In particular, their <span class="tt">EvalAll()</span> runs sequentially, and generated keys and proofs match this version, not v1.3.0. The restored <span class="tt">Vdmpf</span> aggregate-Key <span class="tt">Gen()</span> is the v1.3.0 const-seed single-attempt form: it maps both current failure codes to the old failure code 1.</p>
 <p>The subsections below cover the v1.3.0 calls that no longer compile or no longer behave the same with the switch on.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md98"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md99"></a>
 Regenerate persisted keys and proofs</h2>
 <p>Blake3 and Sha256 tuple hashing changed: the domain-separation tag moved to the second hashed block, and hashing now preserves every coordinate bit. VDPF and VDMPF keys, correction seeds, and proofs from v1.3.0 therefore do not verify with this version, and this version's material does not verify with v1.3.0. Regenerate persisted key and proof material, and use one version and one proof mode, chain or Merkle, on both parties.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md99"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md100"></a>
 Construct schemes through their constructors</h2>
 <p>In v1.3.0 the schemes exposed their backends as public fields:</p>
 <div class="fragment"><div class="line"><span class="comment">// v1.3.0</span></div>
@@ -152,11 +152,11 @@ Construct schemes through their constructors</h2>
 <div class="ttc" id="aclassfss_1_1hash_1_1Aes128Ccr_html"><div class="ttname"><a href="classfss_1_1hash_1_1Aes128Ccr.html">fss::hash::Aes128Ccr</a></div><div class="ttdoc">AES-128 CCR hash H(z) = AES_K(sigma(z)) xor sigma(z).</div><div class="ttdef"><b>Definition</b> aes128_ccr.cuh:50</div></div>
 <div class="ttc" id="aclassfss_1_1prg_1_1Aes128Mmo_html"><div class="ttname"><a href="classfss_1_1prg_1_1Aes128Mmo.html">fss::prg::Aes128Mmo</a></div><div class="ttdoc">AES-128 with Matyas-Meyer-Oseas and pre-initialized cipher contexts as a PRG.</div><div class="ttdef"><b>Definition</b> aes128_mmo.cuh:42</div></div>
 </div><!-- fragment --><p><span class="tt">GrottoDcf</span> keeps its PRG backend and only changes to the explicit constructor.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md100"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md101"></a>
 Drop removed template parameters</h2>
 <p>The seven schemes that took a trailing <span class="tt">par_depth</span> template parameter — <span class="tt">Dpf</span>, <span class="tt">Dcf</span>, <span class="tt">HalfTreeDpf</span>, <span class="tt">PackedHalfTreeDpf</span>, <span class="tt">GrottoDcf</span>, <span class="tt">Vdpf</span>, and <span class="tt">Dmpf</span> — lost it. <span class="tt">Vdmpf</span> never had one. Host full-domain and preprocessing operations take a nonnegative per-call <span class="tt">par_depth</span> argument instead, where 0 runs sequentially and a positive value bounds the OpenMP work partitions. The v1.3.0 default of -1, which picked an automatic split from the thread count, has no equivalent. The deprecated aggregate entries take no depth argument and always run sequentially; to run in parallel, migrate to a component entry and pass a positive per-call <span class="tt">par_depth</span>.</p>
 <p><span class="tt">Dmpf</span> and <span class="tt">Vdmpf</span> also lost <span class="tt">kappa</span>. The Cuckoo candidate count is fixed at 3, and the template parameter after the input type is now <span class="tt">ch_lambda</span>. Positional template arguments after the input type shift meaning: an explicit v1.3.0 <span class="tt">kappa</span> value of 3 in <span class="tt">Dmpf&lt;..., In, 3&gt;</span> now silently sets <span class="tt">ch_lambda = 3</span>. The full v1.3.0 tails <span class="tt">Dmpf&lt;..., In, 3, 80&gt;</span> and <span class="tt">Dmpf&lt;..., In, 3, 80, -1&gt;</span> pass too many template arguments and no longer compile. Check every explicit template argument after the input type when porting.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md101"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md102"></a>
 Own the generation retry</h2>
 <p>In v1.3.0, <span class="tt">Vdpf::Gen</span> and <span class="tt">Dmpf::Gen</span> over keys retried a failed generation up to 128 times by deterministically perturbing the seeds, and wrote the effective seeds back. The v1.3.0 <span class="tt">Vdmpf::Gen</span> overload over mutable sigma and mutable seed pairs ran the same retry loop. None of these retrying overloads is restored, including with an explicit <span class="tt">retry = false</span>; the restored <span class="tt">Vdmpf</span> aggregate-Key <span class="tt">Gen()</span> is the const-seed single-attempt form listed above. Generation makes one attempt, returns a status, and never modifies the caller's seeds or sigma. The caller draws fresh independent uniformly random values from a cryptographically secure generator and calls again. Incrementing a seed word is not resampling.</p>
 <p>The status codes and the value to resample for each failure:</p>
@@ -198,7 +198,7 @@ Own the generation retry</h2>
 <div class="line">  SampleRandom(sigma);  <span class="comment">// placement failure: resample sigma only</span></div>
 <div class="line">}</div>
 </div><!-- fragment --><p>Party <span class="tt">b</span> keeps the entries <span class="tt">s0s[b * kBucketCount .. (b + 1) * kBucketCount)</span>, and <span class="tt">cws</span>, <span class="tt">sigma</span>, <span class="tt">m_rt</span>, and <span class="tt">b_size_rt</span> are the shared key material that <span class="tt">BatchEval</span> and <span class="tt">EvalAll</span> take. The restored aggregate-Key <span class="tt">BatchEval</span> and <span class="tt">EvalAll</span> accept keys assembled in the current <span class="tt">Key</span> layout.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md102"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md103"></a>
 Multi-point keys store wider data</h2>
 <p><span class="tt">Dmpf::Key</span> and <span class="tt">Vdmpf::Key</span> keep their names but change their storage:</p>
 <ul>
@@ -208,12 +208,12 @@ Multi-point keys store wider data</h2>
 <li>Field order, padding, and binary serialization of keys are not specified. Do not reinterpret old persisted key bytes as the current layout; regenerate keys instead.</li>
 </ul>
 <p><span class="tt">PackedHalfTreeDpf::PackBeta</span> is private now. Build the packed beta block yourself: the beta of an input goes into the lane indexed by the low <span class="tt">log2(kLanes)</span> bits of that input, exactly as <span class="tt">Extract</span> reads it back. The public <span class="tt">Extract</span> keeps its v1.3.0 declaration.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md103"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md104"></a>
 Move wide groups to Uint128</h2>
 <p><span class="tt"><a class="el" href="classfss_1_1group_1_1Uint.html" title="Unsigned integers with arithmetic addition and optional modulo as a group.">fss::group::Uint</a>&lt;T, mod&gt;</span> with <span class="tt">T</span> from <span class="tt">uint8_t</span> through <span class="tt">uint64_t</span> is the primary form. Use <span class="tt">fss::group::Uint128&lt;<a class="el" href="structfss_1_1group_1_1Uint128Modulus.html" title="The modulus of a Uint128 group, split into two 64-bit halves: the structural form keeps host stubs fr...">fss::group::Uint128Modulus</a>{.low = ..., .high = ...}&gt;</span> for wide modular groups. The default <span class="tt">Uint128Modulus{0, uint64_t{1} &lt;&lt; 63}</span> is 2^127, matching the v1.3.0 <span class="tt">Uint&lt;__uint128_t, (uint128_t)1 &lt;&lt; 127&gt;</span> group.</p>
 <p>The restored compatibility spelling <span class="tt">Uint&lt;__uint128_t, mod&gt;</span> covers <span class="tt">0 &lt; mod &lt;= 2^64 - 1</span> only. Wider v1.3.0 moduli do not compile and must move to <span class="tt">Uint128</span>. The boundary is deliberate: the v1.3.0 wide type compiled in ordinary host code, and its <span class="tt">static_assert(<a class="el" href="conceptGroupable.html" title="Group interface.">Groupable</a>&lt;...&gt;)</span> passed, but on the probed CUDA 12.6/GCC 11.4 and 13.4/GCC 13.3 toolchains a generic kernel launch that takes such a type as a template argument fails to compile, because the generated host stub respells the modulus as one bare decimal literal that GCC reads back as zero. <span class="tt">Uint128</span> spells the modulus as two <span class="tt">uint64_t</span> fields and is the stable form for kernel arguments.</p>
 <p>Naming a restored <span class="tt">Uint&lt;__uint128_t, mod&gt;</span> with <span class="tt">mod &gt;= 2^63</span> draws an integer-literal warning from the CUDA 12.6/GCC 11.4 host pass. The value parses correctly, the warning is informational, and it is not a truncation. The public <span class="tt">val</span> fields of <span class="tt">Uint</span> and <span class="tt">Bytes</span> were removed. Read a value through <span class="tt">Uint::Value()</span> or <span class="tt">Bytes::Into()</span>, and build values with <span class="tt">From</span>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md104"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md105"></a>
 Update primitive backends</h2>
 <ul>
 <li><span class="tt">ChaCha</span> lost its non-owning pointer-nonce constructor. <span class="tt">ChaCha(nonce0, nonce1)</span> copies the nonce values, so the scheme no longer observes later writes to an external nonce array. <span class="tt">rounds</span> must now be positive in addition to even.</li>
@@ -221,10 +221,10 @@ Update primitive backends</h2>
 <li>The host-only backends <span class="tt">Aes128Mmo</span>, <span class="tt">Aes128MmoRaw</span>, <span class="tt">Sha256</span>, <span class="tt">Aes128Feistel</span>, and <span class="tt">Aes128FeistelRaw</span>, and <span class="tt">Aes128Ccr</span> over an OpenSSL or AES-NI backend, fail device use at link time with an undefined-symbol error naming <span class="tt">fss_host_only_&lt;Class&gt;_used_in_device_code</span>. v1.3.0 trapped at runtime. Use <span class="tt">Aes128Soft</span> or <span class="tt">Aes128Ccr&lt;Aes128Soft&lt;1&gt;&gt;</span> for device-side hashing.</li>
 <li>OpenSSL failures now throw <span class="tt">std::runtime_error</span> instead of asserting, and failed context setup releases its resources.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md105"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md106"></a>
 Check errors where the library now throws</h2>
 <p>Host boundary entries validate buffer lengths, ranges, bucket sizes, and point counts, and throw <span class="tt">std::invalid_argument</span> in Debug and Release builds. Low-level requirements, such as the split Gen and Eval layouts, terminal group values, and the zero LSB that <span class="tt">Bytes::From</span> expects, remain caller preconditions: Debug builds abort with a diagnostic on the host and the device, and Release builds have undefined behavior. Not every host call throws, so keep checking preconditions near the calls that assume them.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md106"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md107"></a>
 Move off the deprecated entries</h2>
 <p>The deprecated entries convert through compile-time-sized scratch buffers, so they copy more than the current API. Migrate a call when convenient, and treat the deprecation message as the map to its replacement. The single-point DPF pair looks like this:</p>
 <div class="fragment"><div class="line"><span class="comment">// v1.3.0, still compiles with the switch on</span></div>
@@ -238,10 +238,10 @@ Move off the deprecated entries</h2>
 <div class="line">int4 y = dpf.Eval(<span class="keyword">false</span>, s0s[0], cuda::std::span&lt;const int4&gt;(cws, 9), tr, x);</div>
 </div><!-- fragment --><p>The correction array now includes the terminal at <span class="tt">cws[in_bits]</span>, and the per-layer control bits arrive packed in <span class="tt">tr</span>. Each scheme's current usage is in <span class="tt">samples/</span>: <span class="tt">dpf_dcf_cpu.cu</span>, <span class="tt">half_tree_dpf_cpu.cu</span>, <span class="tt">packed_half_tree_dpf_cpu.cu</span>, <span class="tt">grotto_dcf_cpu.cu</span>, <span class="tt">vdpf_cpu.cu</span>, <span class="tt">dmpf_cpu.cu</span>, and <span class="tt">vdmpf_cpu.cu</span>, with GPU usage in <span class="tt">dpf_dcf_gpu.cu</span>.</p>
 <p><a class="anchor" id="v120-to-v130"></a></p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md107"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md108"></a>
 v1.2.0 to v1.3.0</h1>
 <p>This section is based on the released v1.2.0 and v1.3.0 tags. The raw-buffer scheme calls listed below retain their signatures in v1.3.0, so you do not need to adopt the new Key forms. Added overloads can affect address-of expressions such as <span class="tt">&amp;DpfT::Gen</span> when no exact target type is supplied. Spell the exact member-function-pointer type, <span class="tt">static_cast</span> to it, or call through a lambda.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md108"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md109"></a>
 Keep your v1.2.0 calls</h2>
 <ul>
 <li>The raw <span class="tt">Gen</span>, <span class="tt">Eval</span>, and <span class="tt">EvalAll</span> of <span class="tt">Dpf</span>, <span class="tt">Dcf</span>, and <span class="tt">HalfTreeDpf</span>, the Grotto <span class="tt">Gen</span>, <span class="tt">Preprocess</span>, <span class="tt">Eval</span>, and <span class="tt">EvalAll</span> over <span class="tt">Cw</span> arrays and <span class="tt">ParityTree</span>, and the VDPF raw <span class="tt">Gen</span>, <span class="tt">Eval</span>, <span class="tt">EvalAll</span>, <span class="tt">Prove</span>, and <span class="tt">Verify</span> retain their signatures.</li>
@@ -249,7 +249,7 @@ Keep your v1.2.0 calls</h2>
 <li>Existing <span class="tt">par_depth</span> template parameters keep their <span class="tt">-1</span> default. <span class="tt">Vdmpf</span> keeps <span class="tt">kappa</span> and <span class="tt">ch_lambda</span> and has no <span class="tt">par_depth</span> template parameter.</li>
 <li>The scheme classes still expose their backends as public fields, and the group headers are unchanged.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md109"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md110"></a>
 Review the behavior changes</h2>
 <ul>
 <li><span class="tt">Vdpf::Gen</span> now also returns 1 when the correction seed <span class="tt">cs</span> is all zeros, where v1.2.0 rejected only equal final control bits. VDMPF generation inherits the rejection through its inner VDPF. Treat every nonzero return as a failure, resample, and never use the outputs of a failed call. Regenerate persisted material whose <span class="tt">cs</span> is all zero, because v1.3.0 requires a nonzero correction seed.</li>
@@ -259,7 +259,7 @@ Review the behavior changes</h2>
 <li>VDMPF adds compile-time checks on the bucket parameters and the bucket capacity.</li>
 <li>The <span class="tt">Aes128Mmo</span> PRG over OpenSSL contexts now documents that <span class="tt">Gen</span> is unsafe to call concurrently on instances sharing contexts. The constraint is not new, so for parallel host evaluation pick a backend that is safe for concurrent calls, such as <span class="tt">ChaCha</span> or <span class="tt">Aes128MmoRaw</span>.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md110"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md111"></a>
 Keys and proofs</h2>
 <ul>
 <li>The existing chain-mode entry points remain available, and the tuple-hash domain tags did not change between these releases.</li>
@@ -268,7 +268,7 @@ Keys and proofs</h2>
 <li>ChaCha and BLAKE3 also remove signed-overflow undefined behavior, so this guide does not guarantee identical outputs from code that previously relied on that behavior.</li>
 <li>The library does not promise a stable binary layout or a cross-compiler ABI for key structs, so persist material through your own serialization rather than raw struct bytes.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md111"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md112"></a>
 Adopt the v1.3.0 additions when useful</h2>
 <ul>
 <li>The aggregate <span class="tt">Key</span> form and its <span class="tt">Gen</span>, <span class="tt">Eval</span>, and <span class="tt">EvalAll</span> on <span class="tt">Dpf</span>, <span class="tt">Dcf</span>, <span class="tt">HalfTreeDpf</span>, <span class="tt">GrottoDcf</span>, and <span class="tt">Vdpf</span> manage the raw buffers for you. The new <span class="tt">Vdpf</span> Key-form <span class="tt">Gen</span> can retry up to 128 attempts by deterministically perturbing the seeds. It writes back the effective seeds, so keep the written-back values or the seeds in the returned keys.</li>

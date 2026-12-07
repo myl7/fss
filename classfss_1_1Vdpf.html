@@ -117,12 +117,6 @@ Classes</h2></td></tr>
 <tr class="memitem:Cw" id="r_Cw"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfss_1_1Vdpf_1_1Cw.html">Cw</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Correction word.  <a href="structfss_1_1Vdpf_1_1Cw.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
-Public Types</h2></td></tr>
-<tr class="memitem:a29a6a4a202f44c4a737287657dc28ac4" id="r_a29a6a4a202f44c4a737287657dc28ac4"><td class="memItemLeft" align="right" valign="top"><a id="a29a6a4a202f44c4a737287657dc28ac4" name="a29a6a4a202f44c4a737287657dc28ac4"></a>
-using&#160;</td><td class="memItemRight" valign="bottom"><b>Input</b> = In</td></tr>
-<tr class="memdesc:a29a6a4a202f44c4a737287657dc28ac4"><td class="mdescLeft">&#160;</td><td class="mdescRight">The caller-facing input-domain type. <br /></td></tr>
-</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a312305af5f82b496991bec778821f32c" id="r_a312305af5f82b496991bec778821f32c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a312305af5f82b496991bec778821f32c">Vdpf</a> (Prg prg, XorHash xor_hash, Hash hash)</td></tr>
@@ -178,7 +172,7 @@ class fss::Vdpf&lt; in_bits, Group, Prg, XorHash, Hash, In &gt;</div><p>2-party 
 <p><a class="el" href="#a94ce6cf662eaa92404e102d4c2c2a45d" title="Generate correction words in a caller-strided layout and packed control bits.">Gen()</a> and scalar <a class="el" href="#a3079527ea722089dcb73e8cb70e1fcc4" title="Evaluate one input from separate correction components.">Eval()</a> support host and device calls when their backends do. CPU full-domain, range, and proof accumulation run on the host. The Gpu methods launch asynchronous device evaluation. <a class="el" href="#ae7ba0fa73ba7dc7fd9f8637831607b55" title="Proof accumulation method.">Prove()</a>, <a class="el" href="#aceba5147c58997eb0607079dca4fe673" title="Evaluate the full domain and produce a chain proof from split correction words.">EvalAll()</a>, and <a class="el" href="#ad4e926b71291d7464c30d3f8b007876c" title="Evaluate the inclusive range [first, last] and produce a chain proof from split correction words.">EvalRange()</a> use chain accumulation. <a class="el" href="#a4e4ca28046685ec4e7c4c3f24bb9832c" title="Proof accumulation method (Merkle fold).">ProveMerkle()</a>, <a class="el" href="#a51d355c74d2af8cf7f83ffb8932db747" title="Full-domain evaluation with the Merkle-fold proof from split correction words.">EvalAllMerkle()</a>, and <a class="el" href="#ae5a3ba5c7c4c953cd052d6460683c3c9" title="Evaluate [first, last] and apply ProveMerkle to its ordered corrected hashes, from split correction w...">EvalRangeMerkle()</a> use a Merkle fold over a fixed ordered sequence. Both parties must use the same accumulator, key configuration, and ordered inputs. Chain and Merkle proofs have the same representation but different values. XorHash receives (packed coordinate, clamped leaf seed), in that order. Every coordinate bit is message data. Bit 0 of the seed's fourth word is reserved and passed as zero; the built-in backends use it for digest tags. Verification guarantees require the assumptions and accumulator-specific proof conditions in doc/vdpf_merkle_fold_security.md.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">in_bits</td><td><a class="el" href="#a29a6a4a202f44c4a737287657dc28ac4" title="The caller-facing input-domain type.">Input</a> domain bit size. </td></tr>
+    <tr><td class="paramname">in_bits</td><td>Input domain bit size. </td></tr>
     <tr><td class="paramname">Group</td><td>Type for the output domain. See <a class="el" href="conceptGroupable.html" title="Group interface.">Groupable</a>. </td></tr>
     <tr><td class="paramname">Prg</td><td>See <a class="el" href="conceptPrgable.html" title="Pseudorandom generator (PRG) interface.">Prgable</a>. </td></tr>
     <tr><td class="paramname">XorHash</td><td>See <a class="el" href="conceptXorHashable.html" title="Collision-resistant and XOR-collision-resistant hash interface.">XorHashable</a>. Paper's \(H\): maps \((x, s)\) to \(4\lambda\) bits. </td></tr>
@@ -605,7 +599,7 @@ requires (ValidForInputBits&lt;In, in_bits&gt; &amp;&amp; <a class="el" href="co
     <tr><td class="paramname">cws</td><td>Correction words, layer i at index i*stride and the terminal at index in_bits*stride. </td></tr>
     <tr><td class="paramname">tr</td><td>Packed right-control bits, bit i for layer i. </td></tr>
     <tr><td class="paramname">cs</td><td>Shared correction seed returned by <a class="el" href="#a94ce6cf662eaa92404e102d4c2c2a45d" title="Generate correction words in a caller-strided layout and packed control bits.">Gen()</a>. </td></tr>
-    <tr><td class="paramname">x</td><td><a class="el" href="#a29a6a4a202f44c4a737287657dc28ac4" title="The caller-facing input-domain type.">Input</a> in the scheme's domain. </td></tr>
+    <tr><td class="paramname">x</td><td>Input in the scheme's domain. </td></tr>
     <tr><td class="paramname">y</td><td>Output share for this input. </td></tr>
     <tr><td class="paramname">stride</td><td>Positive stride between correction entries. </td></tr>
   </table>

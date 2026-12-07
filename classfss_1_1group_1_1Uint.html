@@ -138,11 +138,11 @@ static <a class="el" href="#a71cb8dbc7bcec4f0844131c70cf8022f">Uint</a>&#160;</t
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename T, T mod = 0&gt;<br />
-requires (std::is_unsigned_v&lt;T&gt; &amp;&amp; sizeof(T) &lt;= 8)<br />
+requires (ValidForIntegerGroup&lt;T&gt; &amp;&amp; std::is_unsigned_v&lt;T&gt; &amp;&amp; sizeof(T) &lt;= 8)<br />
 class fss::group::Uint&lt; T, mod &gt;</div><p>Unsigned integers with arithmetic addition and optional modulo as a group. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">T</td><td>Type to store the value. From uint8_t to uint64_t. </td></tr>
+    <tr><td class="paramname">T</td><td>Type to store the value. From uint8_t to uint64_t. bool, char, and wchar_t are rejected: bool does not satisfy the group law under the class arithmetic, and the signedness of char and wchar_t is implementation-defined. </td></tr>
     <tr><td class="paramname">mod</td><td>Modulus, making the group addition defined as \(a + b \mod mod\). If 0, use \(a + b\) as the group addition, i.e., same as \(mod = 2^{sizeof(T) * 8}\).</td></tr>
   </table>
   </dd>

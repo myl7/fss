@@ -117,12 +117,6 @@ Classes</h2></td></tr>
 <tr class="memitem:Cw" id="r_Cw"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfss_1_1PackedHalfTreeDpf_1_1Cw.html">Cw</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Correction word for a tree level or the final packed-output correction word.  <a href="structfss_1_1PackedHalfTreeDpf_1_1Cw.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
-Public Types</h2></td></tr>
-<tr class="memitem:ace58bb680f3b6935e2bacb349dabaede" id="r_ace58bb680f3b6935e2bacb349dabaede"><td class="memItemLeft" align="right" valign="top"><a id="ace58bb680f3b6935e2bacb349dabaede" name="ace58bb680f3b6935e2bacb349dabaede"></a>
-using&#160;</td><td class="memItemRight" valign="bottom"><b>Input</b> = In</td></tr>
-<tr class="memdesc:ace58bb680f3b6935e2bacb349dabaede"><td class="mdescLeft">&#160;</td><td class="mdescRight">The caller-facing input-domain type. <br /></td></tr>
-</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a6e9d76fc9a6086eaa381bcb0fc44e198" id="r_a6e9d76fc9a6086eaa381bcb0fc44e198"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6e9d76fc9a6086eaa381bcb0fc44e198">PackedHalfTreeDpf</a> (Hash hash, int4 instance_seed)</td></tr>
@@ -166,7 +160,7 @@ requires (ValidForInputBits&lt;In, in_bits&gt; &amp;&amp; <a class="el" href="co
 class fss::PackedHalfTreeDpf&lt; in_bits, out_bits, Hash, In &gt;</div><p>2-party DPF scheme with packed sub-128-bit outputs, using the Half-Tree construction. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">in_bits</td><td><a class="el" href="#ace58bb680f3b6935e2bacb349dabaede" title="The caller-facing input-domain type.">Input</a> domain bit size. </td></tr>
+    <tr><td class="paramname">in_bits</td><td>Input domain bit size. </td></tr>
     <tr><td class="paramname">out_bits</td><td>Output width in bits. A power of two within [1, 64]: 128 % out_bits == 0 then holds, so kLanes = 128 / out_bits lanes exactly fill a block. Widths above 64 give a single lane per block and no packing gain; use <a class="el" href="classfss_1_1HalfTreeDpf.html" title="2-party DPF scheme using the Half-Tree construction.">HalfTreeDpf</a> with its 127-bit group instead. </td></tr>
     <tr><td class="paramname">Hash</td><td>Unary CCR hash backend. See <a class="el" href="conceptCcrHashable.html" title="Circular-correlation-robust (CCR) hash interface for HalfTree schemes.">CcrHashable</a>. </td></tr>
     <tr><td class="paramname">In</td><td>Type for the input domain. From uint8_t to __uint128_t.</td></tr>
@@ -269,7 +263,7 @@ requires (ValidForInputBits&lt;In, in_bits&gt; &amp;&amp; <a class="el" href="co
     <tr><td class="paramname">b</td><td>Party index, false for party 0 and true for party 1. </td></tr>
     <tr><td class="paramname">s0</td><td>This party's initial seed. </td></tr>
     <tr><td class="paramname">cws</td><td>Correction words, layer l at index l*stride and the packed-output correction word at index kDepth*stride. </td></tr>
-    <tr><td class="paramname">x</td><td><a class="el" href="#ace58bb680f3b6935e2bacb349dabaede" title="The caller-facing input-domain type.">Input</a> in [0, 2^in_bits). </td></tr>
+    <tr><td class="paramname">x</td><td>Input in [0, 2^in_bits). </td></tr>
     <tr><td class="paramname">stride</td><td>Positive stride between <a class="el" href="structfss_1_1PackedHalfTreeDpf_1_1Cw.html" title="Correction word for a tree level or the final packed-output correction word.">Cw</a> entries. </td></tr>
   </table>
   </dd>

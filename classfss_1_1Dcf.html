@@ -117,12 +117,6 @@ Classes</h2></td></tr>
 <tr class="memitem:Cw" id="r_Cw"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfss_1_1Dcf_1_1Cw.html">Cw</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Correction word.  <a href="structfss_1_1Dcf_1_1Cw.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
-Public Types</h2></td></tr>
-<tr class="memitem:a3d92b31a67c99479682e82562c15f436" id="r_a3d92b31a67c99479682e82562c15f436"><td class="memItemLeft" align="right" valign="top"><a id="a3d92b31a67c99479682e82562c15f436" name="a3d92b31a67c99479682e82562c15f436"></a>
-using&#160;</td><td class="memItemRight" valign="bottom"><b>Input</b> = In</td></tr>
-<tr class="memdesc:a3d92b31a67c99479682e82562c15f436"><td class="mdescLeft">&#160;</td><td class="mdescRight">The caller-facing input-domain type. <br /></td></tr>
-</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a599ab6254077b27cc89eef2ed803ab31" id="r_a599ab6254077b27cc89eef2ed803ab31"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a599ab6254077b27cc89eef2ed803ab31">Dcf</a> (Prg prg)</td></tr>
@@ -161,7 +155,7 @@ class fss::Dcf&lt; in_bits, Group, Prg, In, pred &gt;</div><p>2-party DCF scheme
 <p><a class="el" href="#ad77ff2d715f277475ddceb22fa92fb64" title="Generate split correction arrays from caller-owned initial seeds.">Gen()</a> and scalar <a class="el" href="#a16e9f5b5c6ac621cb3e9e3f746998d31" title="Evaluate one input from a seed and split correction arrays.">Eval()</a> support host and device calls when Prg does. <a class="el" href="#a1196260687264b16295e77738e7b52a4" title="Evaluate the closed input interval [first, last] in input order from split arrays.">EvalRange()</a> and <a class="el" href="#a06f534feca9dbc342231d1975b919c41" title="Evaluate the full domain from a seed and split correction arrays.">EvalAll()</a> are host operations and support both predicates. <a class="el" href="#a38f06771f9d0d80596818ce6dd2612ac" title="Launch full-domain CUDA evaluation from split device arrays.">EvalAllGpu()</a> and <a class="el" href="#a214efde62743fb42e9f93bb2c01f65f1" title="Launch full-domain CUDA evaluation for s0s.size() keys from split device arrays.">EvalAllGpuBatch()</a> are host CUDA launch methods.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">in_bits</td><td><a class="el" href="#a3d92b31a67c99479682e82562c15f436" title="The caller-facing input-domain type.">Input</a> domain bit size. </td></tr>
+    <tr><td class="paramname">in_bits</td><td>Input domain bit size. </td></tr>
     <tr><td class="paramname">Group</td><td>Type for the output domain. See <a class="el" href="conceptGroupable.html" title="Group interface.">Groupable</a>. </td></tr>
     <tr><td class="paramname">Prg</td><td>See <a class="el" href="conceptPrgable.html" title="Pseudorandom generator (PRG) interface.">Prgable</a>. </td></tr>
     <tr><td class="paramname">In</td><td>Type for the input domain. From uint8_t to __uint128_t. </td></tr>
@@ -271,7 +265,7 @@ requires (ValidForInputBits&lt;In, in_bits&gt; &amp;&amp; <a class="el" href="co
     <tr><td class="paramname">cws</td><td>Seed components, with layer l at index l*stride. </td></tr>
     <tr><td class="paramname">vws</td><td>Group-value components, with layer l at index l*stride. </td></tr>
     <tr><td class="paramname">tr</td><td>Packed right-control bits, bit l for layer l. </td></tr>
-    <tr><td class="paramname">x</td><td><a class="el" href="#a3d92b31a67c99479682e82562c15f436" title="The caller-facing input-domain type.">Input</a> in the scheme's domain. </td></tr>
+    <tr><td class="paramname">x</td><td>Input in the scheme's domain. </td></tr>
     <tr><td class="paramname">stride</td><td>Positive element stride between layer entries. </td></tr>
   </table>
   </dd>

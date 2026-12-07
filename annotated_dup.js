@@ -3,6 +3,7 @@ var annotated_dup =
     [ "fss", null, [
       [ "group", null, [
         [ "Bytes", "classfss_1_1group_1_1Bytes.html", "classfss_1_1group_1_1Bytes" ],
+        [ "Int", "classfss_1_1group_1_1Int.html", "classfss_1_1group_1_1Int" ],
         [ "Uint", "classfss_1_1group_1_1Uint.html", "classfss_1_1group_1_1Uint" ],
         [ "Uint128Modulus", "structfss_1_1group_1_1Uint128Modulus.html", "structfss_1_1group_1_1Uint128Modulus" ]
       ] ],

@@ -122,9 +122,6 @@ Public Types</h2></td></tr>
 <tr class="memitem:af55817f99dc87d4658b9dc9cc192ea2c" id="r_af55817f99dc87d4658b9dc9cc192ea2c"><td class="memItemLeft" align="right" valign="top"><a id="af55817f99dc87d4658b9dc9cc192ea2c" name="af55817f99dc87d4658b9dc9cc192ea2c"></a>
 using&#160;</td><td class="memItemRight" valign="bottom"><b>Cw</b> = typename DpfType::Cw</td></tr>
 <tr class="memdesc:af55817f99dc87d4658b9dc9cc192ea2c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Correction-word type of the underlying DPF. <br /></td></tr>
-<tr class="memitem:a447f930ce148e075600adaf7f2805328" id="r_a447f930ce148e075600adaf7f2805328"><td class="memItemLeft" align="right" valign="top"><a id="a447f930ce148e075600adaf7f2805328" name="a447f930ce148e075600adaf7f2805328"></a>
-using&#160;</td><td class="memItemRight" valign="bottom"><b>Input</b> = In</td></tr>
-<tr class="memdesc:a447f930ce148e075600adaf7f2805328"><td class="mdescLeft">&#160;</td><td class="mdescRight">The caller-facing input-domain type. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -170,7 +167,7 @@ requires (ValidForInputBits&lt;In, in_bits&gt; &amp;&amp; <a class="el" href="co
 class fss::GrottoDcf&lt; in_bits, Prg, In &gt;</div><p>2-party DCF scheme over F2 from standard DPF (Grotto construction). </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">in_bits</td><td><a class="el" href="#a447f930ce148e075600adaf7f2805328" title="The caller-facing input-domain type.">Input</a> domain bit size. </td></tr>
+    <tr><td class="paramname">in_bits</td><td>Input domain bit size. </td></tr>
     <tr><td class="paramname">Prg</td><td>See <a class="el" href="conceptPrgable.html" title="Pseudorandom generator (PRG) interface.">Prgable</a>. Must satisfy <a class="el" href="conceptPrgable.html" title="Pseudorandom generator (PRG) interface.">Prgable&lt;Prg, 2&gt;</a> (same as DPF). </td></tr>
     <tr><td class="paramname">In</td><td>Type for the input domain. From uint8_t to __uint128_t.</td></tr>
   </table>
@@ -587,7 +584,7 @@ requires (in_bits &lt; sizeof(size_t) * 8)</div>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondition</dt><dd><a class="el" href="#a447f930ce148e075600adaf7f2805328" title="The caller-facing input-domain type.">Input</a> and output storage remain valid until queued work completes. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>Input and output storage remain valid until queued work completes. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>The first immediate CUDA failure. Invalid buffers/counts return cudaErrorInvalidValue. Completion remains asynchronous. </dd></dl>
 
 </div>

@@ -1,6 +1,5 @@
 var classfss_1_1Vdpf =
 [
-    [ "Input", "classfss_1_1Vdpf.html#a29a6a4a202f44c4a737287657dc28ac4", null ],
     [ "Vdpf", "classfss_1_1Vdpf.html#a312305af5f82b496991bec778821f32c", null ],
     [ "BatchEval", "classfss_1_1Vdpf.html#a7968ecd797540944400aa14085842246", null ],
     [ "BatchEvalMerkle", "classfss_1_1Vdpf.html#abe410ae2bd188d9bc5c5225bdbcae10d", null ],

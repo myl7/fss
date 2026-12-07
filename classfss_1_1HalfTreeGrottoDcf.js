@@ -1,7 +1,7 @@
 var classfss_1_1HalfTreeGrottoDcf =
 [
     [ "Cw", "classfss_1_1HalfTreeGrottoDcf.html#a6ddda3f347f47378f3ecd0675b6077e3", null ],
-    [ "Input", "classfss_1_1HalfTreeGrottoDcf.html#a2d642bdf6ed470ed00e4fd96177ef924", null ],
+    [ "HalfTreeGrottoDcf", "classfss_1_1HalfTreeGrottoDcf.html#a4874f7781a896f5d30dd5a22535ae612", null ],
     [ "Eval", "classfss_1_1HalfTreeGrottoDcf.html#ae193fc71d9a0d25684da135ca63995c0", null ],
     [ "EvalAll", "classfss_1_1HalfTreeGrottoDcf.html#a8f2634141c77d44d02c0eed05ce347cc", null ],
     [ "EvalAllGpu", "classfss_1_1HalfTreeGrottoDcf.html#a9fd04a0ee6d72c1f304f79cc9d193d2f", null ],

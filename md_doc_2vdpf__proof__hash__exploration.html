@@ -108,12 +108,12 @@ $(function(){initNavTree('md_doc_2vdpf__proof__hash__exploration.html','',''); }
   <div class="headertitle"><div class="title">The VDPF and VDMPF proof-hash replacement attempt: a complete record </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md112"></a></p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md113"></a>
+<div class="textblock"><p><a class="anchor" id="autotoc_md113"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md114"></a>
 Overview</h1>
 <p>This document records the complete attempt to replace the Blake3 <span class="tt">Hash</span> role of the VDPF and VDMPF proof machinery — the 64B-to-32B compression called H' in [dCP22] — with an AES- or ChaCha-based construction. The attempt ran from an initial proposal, through three rounds of external security review, to measured primitive costs on both platforms, and closed without shipping: no library code from the attempt survives and Blake3 remains H'. The motivation was measured, not aesthetic: on the reference CPU host the chain <span class="tt">EvalAll</span> spends its roughly 246 ns per-point excess over a same-shape DPF walk on three Blake3 calls, and on the GPU the Merkle path measured 0.486 ms against the DPF walk's 0.156 ms at n = 2^20 (Section 10). The security analysis ended well — two constructions with reviewed bounds — and the measurements ended the attempt: in the two-step Hirose shape Blake3 runs at 0.057 ns per hash on the A6000 (17.6 GH/s) and 118.8-131.5 ns on the pinned CPU, and both approved candidates measure behind it on both platforms (Section 10.4). Everything from the decision preamble through the References is preserved verbatim from the analysis as it stood after each review; this reframing only added the Overview, the Timeline, and the Part groupings.</p>
 <p>Current encoding note: the historical tuple description below uses the first block's reserved bit. The current VDPF/VDMPF tuple contract instead preserves the full first-block coordinate and uses bit 0 of the second block's fourth word for the two digest tags. The H' overload is unchanged by that encoding update, and the sibling security document now states the two-compression H implementation explicitly. See <a class="el" href="md_doc_2vdpf__merkle__fold__security.html">the current security analysis</a> for its assumptions and the common-sequence Merkle argument.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md114"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md115"></a>
 Timeline</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -137,9 +137,9 @@ Timeline</h1>
 <hr  />
 <p><b>Decision: reject the split-lane AES-MMO construction and approve the exact two-step AES-256 Hirose construction and the ChaCha20 variant in Section 7 for implementation and benchmarking under their respective explicit assumptions.</b> The third review classifies ChaCha20 as <b>(a) a conditional candidate alongside AES-256</b>, without a GPU performance preference. Its random-function proof retains the approximately 2^128 constant-success collision work scale, with a separate bound rather than an application of the ideal-cipher theorem. Direction 3 is cryptographically feasible. A CPU speedup is unestablished and looks unlikely under the supplied key-schedule estimate. A GPU-focused deployment is valid if its measured performance justifies adoption and its host implementation computes the same function. The existing Blake3 implementation remains the production baseline pending implementation review and measurements. This document changes no code.</p>
 <p>AES-based compression functions can serve as cryptographic hashes when their construction and security bound match the required use. One-wayness alone does not imply collision resistance. Here H' must resist finding two distinct arbitrary 64B inputs with the same 32B output at approximately 2^128 classical work for constant success probability. It does not require the XOR-collision resistance separately assumed for H, which remains Blake3 <span class="tt">XorHash</span>. Astra independently reviewed the requirements, construction, reduction, and decision in this second review. Astra independently checked the third review's random-function proof and concrete ChaCha caveats.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md116"></a>
-Part I — The requirement</h1>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md117"></a>
+Part I — The requirement</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md118"></a>
 1. Required property and code scope</h1>
 <p>The replacement must provide pairwise collision resistance for arbitrary distinct 64B inputs, with a target of about 2^128 classical work for constant success probability. The sibling document's Section 6 obtains this target by assuming birthday resistance for the current 256-bit output. Output width alone supplies no lower bound on collision-finding cost.</p>
 <p>The sibling document's Lemmas 1 and 2 extract literal <span class="tt">HashMerkle</span> collisions from VDPF fold disagreements. Its Section 8, Lemma 3, does the same for the VDMPF fold, including chunk folds, anchored bucket chains, and the top fold. These reductions require no XOR-collision property of H'.</p>
@@ -169,7 +169,7 @@ Part I — The requirement</h1>
 <td class="markdownTableBodyNone"><span class="tt">Vdmpf::FoldNodes</span>  </td><td class="markdownTableBodyNone">Concatenated 32B children within chunks and across bucket nodes  </td></tr>
 </table>
 <p>VDPF fold proofs contain <span class="tt">{root[0], root[1], cs[2], cs[3]}</span>. VDMPF fold proofs contain <span class="tt">{root[0], root[1], 0, 0}</span>. Both use the same 64B equality check in <span class="tt">Verify</span>. The sibling document's Section 8 describes the implemented VDMPF fold and supersedes its Section 7(d) future-work note.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md118"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md119"></a>
 2. What one-way MMO does and does not establish</h1>
 <p>For an n-bit block cipher, distinguish the cipher's block width from its key width and from the compression function's output width. AES-128 and AES-256 both have n = 128-bit blocks. AES-256 has a 256-bit key and 14 rounds, but its ciphertext still has 128 bits.</p>
 <p>Write <span class="tt">F(k, x) = E_k(x) XOR x</span>. With two independent n-bit inputs, F is a 2n-to-n compression function. With a fixed key, it is an n-to-n function instead. Calling either function "one-way" does not specify the attacker's knowledge, oracle access, or collision game. Some texts use "one-way compression function" as a category that also requires collision resistance. Even in that usage, the security level depends on n.</p>
@@ -190,12 +190,12 @@ Part I — The requirement</h1>
 <p>An ideal n-bit-output function typically needs about 2^n work for preimage search and 2^(n/2) work for collision search. Thus an AES-128-based 128-bit digest can have an appropriate one-way bound and still offer only 64-bit collision resistance. Section 5 proves the 64-bit collision bound for the exact F used in the rejected proposal. A 256-bit output made by concatenating two such digests need not restore 128-bit collision resistance.</p>
 <p>The PGV family includes standard MMO, <span class="tt">h_i = E_{h_(i-1)}(m_i) XOR m_i</span>, and Davies-Meyer, <span class="tt">h_i = E_{m_i}(h_(i-1)) XOR h_(i-1)</span>. The latter uses the message as the cipher key, so a "message-as-key MMO chain" needs this naming clarification. BRS analyze the specified PGV constructions in an ideal-cipher model with all-key encryption and decryption access [BRS02]. Their positive results justify these constructions as hashes at the security level of their n-bit output. They do not give a 128-bit collision level for an AES-based single-block-length digest. A common suffix preserves an intermediate chaining collision. Neither longer iteration nor digest duplication repairs that limit.</p>
 <p>Public fixed-key MMO also appears in PRGs and correlation-robust hashing on restricted inputs. Such uses require their own input-distribution or correlation-robustness assumption. A hidden AES key can support a different PRF-based argument, with a birthday loss at its output width. Neither situation supplies an arbitrary-input public collision theorem for this H'. Introducing a new secret shared by the evaluators would change the protocol and key-management model. The existing Blake3 IV is public despite the implementation's <span class="tt">KEYED_HASH</span> flag.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md119"></a>
-Part II — First proposal and rejection</h1>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md120"></a>
+Part II — First proposal and rejection</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md121"></a>
 3. Earlier candidates: valid attacks and corrected claims</h1>
 <p>The earlier draft mixed single-lane attacks with claims about unspecified two-lane arrangements. The following statements specify which arrangements they cover. No shared-message two-lane construction receives approval from the absence of an attack in this section.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md121"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md122"></a>
 3.1 Fixed-key XOR-injection chains</h2>
 <p>For a public fixed key K and 128-bit state, consider four updates:</p>
 <div class="fragment"><div class="line">h_{i+1} = E_K(h_i XOR m_i) XOR h_i,  i = 0,...,3.</div>
@@ -209,19 +209,19 @@ However, choosing </span>m_i XOR m'<em>i = delta_i<span class="tt"> makes the ci
 <p>Even forward queries suffice for a single lane. For any a, the two blocks <span class="tt">(h_0 XOR a, h_0 XOR E_K(a) XOR a)</span> return the state to h_0. Choosing two different a values gives different prefixes with the same state, after which a common two-block suffix gives a four-block collision.</p>
 <p>For reference, Wagner's balanced four-list algorithm on independent n-bit lists costs about 2^(n/3) time and storage, up to list-count and implementation factors [W02]. At n = 128 this is about 2^42.67, not 2^32. The latter exponent belongs to the balanced eight-list problem over 128-bit values. Four lists of size 2^32 can have a solution with constant probability, but this fact does not supply a 2^32-time algorithm to find it. An attack must also show that its generated list entries correspond to jointly realizable message blocks.</p>
 <p>If two lanes have separate message blocks, one can attack one lane and hold the other fixed. If they share all four message blocks under different fixed keys, the steering equations must hold in both lanes for the same message. Neither the one-lane attacks above nor the previous draft's eight-term assertion proves that simultaneous condition. We withdraw the claimed universal 2^32 bound for that unspecified two-lane design.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md122"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md123"></a>
 3.2 CBC-style compression</h2>
 <p>For one lane with a fixed public key and initial state, let:</p>
 <div class="fragment"><div class="line">c_{i+1} = E_K(c_i XOR m_i),  i = 0,...,3,</div>
 <div class="line">output = c_4.</div>
 </div><!-- fragment --><p>Choose distinct three-block prefixes and compute c_3 and c'_3. For any m_3, set <span class="tt">m'_3 = m_3 XOR c_3 XOR c'_3</span>. The final cipher inputs coincide, so the two distinct four-block messages collide. This is a constant-query final-block compensation attack at a fixed message length. It does not require decryption access or a variable-length extension.</p>
 <p>XORing a common fixed IV into the final output preserves this collision. Other feedforward choices change the collision equation and require separate analysis. The previous assertion that no final-round feedforward could help was unsupported. For two lanes sharing message blocks, the same final-block difference works only when the required state differences agree in both lanes. The one-lane calculation alone does not establish a two-lane collision.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md123"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md124"></a>
 3.3 Independent block hashing with symmetric combination</h2>
 <p>Suppose the same block function g processes each block and S is invariant under permuting its arguments:</p>
 <div class="fragment"><div class="line">H&#39;(m) = S(g(m_0), g(m_1), g(m_2), g(m_3)).</div>
 </div><!-- fragment --><p>Swapping two unequal input blocks gives a distinct message with the same output. XOR and multiset combination are examples, and the attack needs constant work. The condition that the same g applies at the swapped positions matters. Position-dependent functions or an ordered concatenation do not inherit this attack without further analysis. Concatenating four 128-bit block hashes also gives 64B, rather than the required 32B output. Rejecting symmetric combination does not prove that any particular ordered or keyed alternative is secure.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md124"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md125"></a>
 4. The proposed two-lane construction is broken at the target level</h1>
 <p>Let K_0 and K_1 be arbitrary fixed public 128-bit constants, and let E be full 10-round AES-128. Split the 64B input into four 128-bit blocks and define:</p>
 <div class="fragment"><div class="line">F(k, x) = E_k(x) XOR x</div>
@@ -230,7 +230,7 @@ However, choosing </span>m_i XOR m'<em>i = delta_i<span class="tt"> makes the ci
 <div class="line">z_1 = F(K_1 XOR m_2, m_3)</div>
 <div class="line">H&#39;_split(m_0 || m_1 || m_2 || m_3) = z_0 || z_1.</div>
 </div><!-- fragment --><p>Each lane compresses 256 input bits to 128 output bits. The complete function is a concatenation of two functions on disjoint input coordinates. An H'_split collision requires equal lane outputs, but it does not require distinct inputs in both lanes.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md125"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md126"></a>
 Attack 1: keep one lane unchanged</h2>
 <p>Fix arbitrary blocks a and b for the second lane. For q distinct keys k_i, query <span class="tt">v_i = E_{k_i}(0)</span> and construct:</p>
 <div class="fragment"><div class="line">M_i = (K_0 XOR k_i) || 0 || a || b</div>
@@ -238,14 +238,14 @@ Attack 1: keep one lane unchanged</h2>
 </div><!-- fragment --><p>In the ideal-cipher model the v_i are independent uniform 128-bit values, because each query uses a different key. A repeated v_i gives a literal H'_split collision on distinct 64B messages. For N = 2^128, its success probability is exactly:</p>
 <div class="fragment"><div class="line">1 - product_{i=0}^{q-1}(1 - i/N).</div>
 </div><!-- fragment --><p>For q much smaller than sqrt(N), this is approximately q(q-1)/(2N). For q of order sqrt(N), it has constant success probability. The attack therefore costs about 2^64 AES evaluations and that many stored entries with a direct birthday table. Every AES key is permitted by the construction, so the key/plaintext split imposes no obstacle to this attack. It works even if the lanes use genuinely independent cipher families. Any deterministic postprocessing of z_0 || z_1 preserves these collisions, so mixing only the two final lane outputs cannot repair the construction.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md126"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md127"></a>
 Attack 2: make both lane inputs vary together</h2>
 <p>Public XOR constants do not separate the cipher's key spaces. For any k and x, set:</p>
 <div class="fragment"><div class="line">M(k, x) = (K_0 XOR k) || x || (K_1 XOR k) || x</div>
 <div class="line">H&#39;_split(M(k, x)) = F(k, x) || F(k, x).</div>
 </div><!-- fragment --><p>Both lanes now make the identical cipher call. Any collision of F becomes an H'_split collision even when both lanes' input pairs differ between the two messages. The first attack's birthday search with x = 0 supplies such a collision at the same 2^64 cost. The maps <span class="tt">m_0 -&gt; K_0 XOR m_0</span> and <span class="tt">m_2 -&gt; K_1 XOR m_2</span> are bijections onto the same full key space. Choosing unrelated constants, changing their derivation, or hiding their names in the implementation cannot change this fact.</p>
 <p>This diagonal subset has only 2^128 possible outputs, all of the form z || z. It also gives a deterministic distinguisher from a random 256-bit-output function after one chosen-input evaluation, apart from the random function's 2^-128 chance of equal halves. Collision resistance does not require random-oracle behavior, but the distinction invalidates the previous independent-uniform-lanes argument.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md127"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md128"></a>
 5. A precise ideal-cipher bound</h1>
 <p>This section proves a bound for F and H'_split, including arbitrary key choices, adaptive queries, inverse queries, and final outputs whose cipher calls were not queried beforehand. It establishes 64-bit collision security in this model, not the required 128-bit level.</p>
 <p>For each 128-bit key k, sample an independent uniform permutation E_k on N = 2^128 blocks. The adversary may query both E_k and E_k^{-1} for any k. Within a key, answers are sampled without replacement, rather than independently. Repeated forward or inverse queries to an already known permutation edge reveal no fresh randomness.</p>
@@ -258,13 +258,13 @@ Attack 2: make both lane inputs vary together</h2>
 </div><!-- fragment --><p>One may cap this expression at 1. A collision of F is a label collision between distinct edges. For H'_split, distinct messages differ in at least one lane's input pair. The bijective key translation makes the corresponding <span class="tt">(k, x)</span> pairs distinct, and equality of that lane's outputs gives a label collision. Therefore the same upper bound applies to any H'_split collision finder.</p>
 <p>Together with Section 4's attack, this establishes Theta(2^64) classical ideal-cipher query complexity for constant success probability. No adaptive inverse-oracle strategy, cross-lane system of equations, or many-message search beats this asymptotic bound within the stated model. The bound counts all oracle queries, including any preprocessing or shared-cipher use available to the adversary. It is not a bound for an adversary that receives uncharged precomputed advice about the sampled cipher.</p>
 <p>The model follows the all-key forward/inverse setting used in block-cipher hash analyses such as [BRS02]. The proof above concerns this exact function and does not infer security from a construction's MMO name. Replacing the ideal family by concrete AES is an additional unproven assumption. AES's usual secret-random-key PRP security does not establish the required behavior under adversarially chosen and related keys.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md128"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md129"></a>
 5.1 What an invertible mixing layer cannot repair</h2>
 <p>Suppose an efficiently invertible public map T sends each 512-bit message to <span class="tt">(u, v)</span>, with each coordinate 256 bits, and define <span class="tt">H'(m) = F(u) || G(v)</span> for 128-bit-output F and G. Fix v and enumerate distinct u values. Using T's inverse produces distinct messages while the second digest stays fixed. A birthday search in the first digest costs at most O(2^64) evaluations, with the usual ideal-output behavior giving that scale. This argument covers a split construction preceded by an invertible linear mixing layer, even if every mixed coordinate depends on every original message block. Postprocessing the final digest cannot remove an existing collision.</p>
 <p>The universal assertion about every expression <span class="tt">(F(u(m)), G(v(m)))</span> is too broad. It must exhibit efficient sampling of a fiber that fixes one lane while allowing enough variation in the other. A large fiber's existence does not provide an efficient way to find its members. For example, two independent ideal 512-to-128-bit functions on the full message concatenate to an ideal 256-bit-output function. There is no cheap fixed-coordinate attack in that example. Thus shared expensive computation is a useful design feature, not a general necessary-condition theorem. Hirose supplies a concrete shared-key construction with a proof, rather than a claim based on visual mixing.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md129"></a>
-Part III — Survey and the selected constructions</h1>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md130"></a>
+Part III — Survey and the selected constructions</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md131"></a>
 6. Survey of suitable and unsuitable AES construction families</h1>
 <p>A double-block-length (DBL) output has 2n bits. A usual DBL compression step accepts a 2n-bit chaining value and an additional message block. It therefore maps 3n to 2n bits when that message block has n bits. "2n-to-2n" alone has no compression and does not describe this interface. A complete 4n-to-2n mapping requires a composition argument or a separately proved construction.</p>
 <table class="markdownTable">
@@ -287,9 +287,9 @@ Part III — Survey and the selected constructions</h1>
 </table>
 <p>Hirose requires a key longer than its block. The selected instantiation uses AES-256, not two AES-128 calls as a surrogate for an AES-256 call [H06]. Abreast-DM also uses a 2n-bit key. The shorthand "Abreast-DM gives about 2^126 security" is not a complete claim without a theorem, success probability, and query convention. This review uses its established Omega(2^n) level and does not certify that numerical shorthand. For a two-step 512-to-256 adaptation it would need four AES-256 encryptions and four schedules, versus Hirose's four encryptions and two schedules.</p>
 <p>MJH illustrates why the proof's object matters. Its stronger iteration result relies on reachability from the specified initial state. It does not certify using the first 256 message bits as an arbitrary initial state. A conventional four-message-block fixed-IV AES-128 MJH evaluation would cost eight encryptions and four schedules before any required padding or finalization. The asymptotic statement for every fixed epsilon is not a concrete 128-bit guarantee at n = 128 without evaluating the finite bound [LS15]. No blanket rejection of AES-128 DBL designs follows from these exclusions. Mennink's result supplies a further family to review if AES-256 implementation costs prove unacceptable.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md131"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md132"></a>
 7. Selected construction: two Hirose compression steps</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md132"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md133"></a>
 7.1 Exact function and encoding</h2>
 <p>Treat each block below as an ordered 16-byte string. Let E be full 14-round AES-256, using the standard AES byte-string interpretation of its 32-byte key and 16-byte input. Set <span class="tt">c = 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span> in byte order. Let <span class="tt">V = V0 || V1</span> be the deployment's fixed public 32-byte IV, split in input byte order. V is not secret and is not an AES key schedule. For 16-byte a, b, and t, define the Hirose compression step [H06]:</p>
 <div class="fragment"><div class="line">K = b || t</div>
@@ -302,7 +302,7 @@ Part III — Survey and the selected constructions</h1>
 <div class="line">(a2, b2) = C(a1, b1, m3)</div>
 <div class="line">H&#39;_Hirose,V(m0 || m1 || m2 || m3) = a2 || b2.</div>
 </div><!-- fragment --><p>This definition absorbs the first 32 bytes as variable state and the remaining 32 bytes in two steps. It uses exactly four AES-256 encryptions and two AES-256 key expansions per H' call. Both encryptions within a step use the same expanded key and can run in parallel. The second step depends on the first. There is no padding because this function's domain is exactly 64 bytes. A future variable-length API would require a separate encoding and proof. The IV translation is bijective for every fixed V, including all-zero V. The collision claim is for one agreed V, not cross-IV collisions.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md133"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md134"></a>
 7.2 Ideal-cipher theorem and local composition proof</h2>
 <p>Use one ideal cipher family with a 256-bit key and a 128-bit block. The adversary may query encryption and decryption under every key, adaptively. Let N = 2^128. Fleischmann, Gorski, and Lucks give the following bound for the arbitrary-state Hirose compression in Appendix B, Definition 5 and Theorem 3 [FGL09]:</p>
 <div class="fragment"><div class="line">Adv_C^coll(q) &lt;= 2*q^2/(N - 2*q)^2 + 2*q/(N - 2*q),  q &lt; N/2.</div>
@@ -314,19 +314,19 @@ Part III — Survey and the selected constructions</h1>
 </div><!-- fragment --><p>For Q &lt;= N/8 the right side is at most 7/18, which is below 1/2. Thus this bound rules out success 1/2 for q &lt;= 2^125-8 and gives an Omega(2^128) asymptotic constant-success work scale. The powers and constants must be read together. This is the requested approximately 128-bit classical collision level, not a literal lower bound of 2^128 queries at success 1/2. Section 5's rejected function instead has Theta(2^64) constant-success complexity.</p>
 <p>The linear term has a structural explanation. If C(a,b,t) has equal output halves, then C(a XOR c,b,t) is the same ordered output. Searching for that event under distinct keys takes order N trials in the ideal model. Set the first-step inputs to such a pair and keep m3 common to lift it into an H' collision. Together with the lower bound, this gives Theta(2^128) constant-success primitive-query complexity for this exact mapping. All oracle work, including preprocessing and shared use of the primitive, must count toward q.</p>
 <p>For q much smaller than N, the proved advantage has order <span class="tt">q^2/2^256 + q/2^128</span>. At q = 2^64 its linear term is about 2^-63, while a random 256-bit-output function's birthday advantage is about 2^-129. Therefore this construction does not preserve the baseline's random-output advantage curve. The sibling reductions can use this explicit collision advantage in their failure terms because they extract literal collisions. If a deployment instead requires a specific small failure probability at a fixed query budget, it must evaluate this bound and the protocol reduction's costs. The present approval uses the user's constant-success work criterion.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md134"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md135"></a>
 7.3 Concrete AES and implementation approval</h2>
 <p>The theorem concerns an ideal cipher, not a proof about concrete AES-256. Instantiating it assumes that full-round AES-256 resists the chosen-key collision strategies relevant to this construction. Ordinary secret-random-key PRP security does not imply that assumption. Published reduced-round Hirose attacks reinforce the need to preserve the full rounds [CHKM15]. This review does not claim that an ideal-cipher proof removes concrete cipher cryptanalysis risk. The Blake3 baseline also rests on an unproved concrete collision-resistance assumption.</p>
 <p>The exact function above is approved for implementation and measurement under these explicit assumptions and the stated target. It is more than an unspecified future candidate. This approval does not certify unwritten code, a CPU/GPU speedup, or an immediate default switch. Abreast-DM, MJH, the three-call family, and Hirose variants other than the Section 7.4 construction remain candidates for a future instantiation review.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md135"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md136"></a>
 7.4 Third review: truncated ChaCha20 instantiation</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md136"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md137"></a>
 Exact primitive and scope</h3>
 <p>Define a separate algorithm, <span class="tt">H'_Hirose-ChaCha20,V</span>, using the two-step equations, c, V, and output order in Section 7.1, with this replacement for E:</p>
 <div class="fragment"><div class="line">E_k(x) = ChaCha20_Block(k, LE32(x[12:16]), x[0:12])[0:16].</div>
 </div><!-- fragment --><p>Slices denote bytes, with an exclusive end index. Use the RFC 8439 Section 2.3 block function: a 32-byte key, a 32-bit counter, a 12-byte nonce, the standard constants, 20 rounds, wordwise addition of the initial state modulo 2^32, and little-endian output [RFC8439]. The initial words 12 through 15 are <span class="tt">LE32(x[12:16]), LE32(x[0:4]), LE32(x[4:8]), LE32(x[8:12])</span>. This maps all 128 input bits bijectively into the counter/nonce words. The key is all 32 bytes of <span class="tt">b || t</span>, without repetition or reduction. With the specified c, the second lane flips bit 0 of the first nonce byte. It does not increment the counter. The function evaluates one block at the specified counter, including 0 and <span class="tt">0xffffffff</span>, without stream state or counter advancement. Nonce uniqueness for secret-key stream encryption is not a requirement of this public hash experiment.</p>
 <p>Each H' evaluation uses four ChaCha20 blocks in two dependent stages. The two blocks within one stage share a key but have distinct inputs. They can execute in parallel. There is no expanded key schedule, but all four calls still perform their round computations. This definition specifies the standard block function, not the bare ChaCha permutation, HChaCha20, or the repository's current PRG wrapper.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md137"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md138"></a>
 Where the AES proof uses a permutation</h3>
 <p>The local collision extraction in Section 7.2 uses determinism and the injective initial-state encoding. It uses neither inversion nor distinct ciphertexts for distinct plaintexts. The primitive theorem it invokes does use the ideal-cipher model [FGL09, Appendix B]:</p>
 <table class="markdownTable">
@@ -344,7 +344,7 @@ Where the AES proof uses a permutation</h3>
 <td class="markdownTableBodyNone">Two-step extraction and final verification  </td><td class="markdownTableBodyNone">Equal final states expose a compression collision at one of the two steps  </td><td class="markdownTableBodyNone">Retained, with at most eight extra primitive calls  </td></tr>
 </table>
 <p>Distinct raw cipher outputs do not imply distinct feedforward labels. The original matching-pair event already allowed equal labels and accounts for its linear term. The quoted theorem is inapplicable to a non-permutation as stated. Applying a PRP/PRF switching lemma would add a birthday-sized loss around 2^64 queries and would fail to establish the target. That loss would reflect an unsuitable reduction, not a collision attack on the new construction.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md138"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md139"></a>
 A direct random-function bound</h3>
 <p>This subsection proves a new forward-oracle statement for this exact variant. Let <span class="tt">R(k,x)</span> be an ideal random function from a 256-bit key and a 128-bit input to 128 bits, with independent uniform answers at distinct <span class="tt">(k,x)</span> pairs. Repeated queries return the same answer. Keys and inputs are public, arbitrary, related, and adaptively chosen. Set <span class="tt">N = 2^128</span> and <span class="tt">G(k,x) = R(k,x) XOR x</span>. All distinct G entries are also independent uniform n-bit values, where n = 128.</p>
 <p>Partition the query domain into two-element sets</p>
@@ -369,7 +369,7 @@ A direct random-function bound</h3>
 <div class="line">((a XOR c) XOR V0) || (b XOR V1) || t || m3</div>
 </div><!-- fragment --><p>have equal first-step states and therefore equal final hashes for any common m3. This establishes Theta(2^128) constant-success query complexity for the exact two-step random-function variant. Its advantage curve still has the order <span class="tt">q/2^128 + q^2/2^256</span>, rather than the pure birthday curve of an ideal 256-bit-output hash. The AES theorem's numerical expression also upper-bounds this new expression on its stated domain, but the justification is this separate proof. Neither result proves the same bound for concrete ChaCha20.</p>
 <p>A single-key birthday collision <span class="tt">R(k,x) = R(k,y)</span> with <span class="tt">x != y</span> does not even equate the corresponding G labels: their difference is <span class="tt">x XOR y</span>. A birthday collision of G equates only one coordinate of C. The second coordinate and the paired-input structure remain required, as the proof above accounts for. There is no additional <span class="tt">q^2/2^128</span> term from allowing repeated raw outputs.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md139"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md140"></a>
 Truncation and concrete assumptions</h3>
 <p>Projecting an ideal 512-bit-output random function onto its first 128 bits gives exactly the R model above. There is no extra reduction factor or truncation error. Even if the adversary sees all 512 bits for every query, the other 384 bits can be sampled independently and consistently per entry in that ideal model. They do not change the fresh-pair argument. The proof uses n = 128 throughout. It does not claim the collision strength of a 512-bit output.</p>
 <p>Concrete ChaCha20 is a fixed public algorithm, not a sampled random function. The necessary heuristic is that its specified 128-bit projection admits no structure-based collision strategy that materially beats this ideal-model work scale under adversarially chosen keys and inputs. Describing distinct <span class="tt">(key,input)</span> evaluations as random-function-like is shorthand for that heuristic. An ordinary secret-key PRF claim does not establish it. An oracle distinguishing game that also lets the adversary evaluate the known concrete algorithm locally would be trivial, so this review does not append an unspecified PRF advantage to turn the ideal bound into a concrete theorem.</p>
@@ -391,9 +391,9 @@ Truncation and concrete assumptions</h3>
 </table>
 <p>Keep all 20 rounds and the standard constants and additive feedforward. Barbero, Bellini, and Makarim analyze rotational distinguishers through 17 rounds of the internal permutation, with attacker-controlled states beyond the standard fixed-constant slice [BBM23]. They explicitly distinguish this result from an attack on the stream cipher. A later analysis studies rotational-XOR propagation with injected constants [BBB22]. These results do not exhibit a collision attack on this full-round, truncated, two-step function. They remain relevant to the assumption: this hash adversary controls the key and input, and can seek relations that secret-key encryption experiments do not allow. An applicable attack would need to respect the fixed constants, input encoding, full rounds, projection, and both collision equations, or exploit them through another algorithm. A statistical distinguisher alone supplies neither that collision nor its cost. The retained four output words add back public constants, so an attacker can subtract those constants to recover four internal output words. This feedforward is part of the exact specification, not an extra secrecy claim. The outer XOR with x acts on nonce/counter bytes placed elsewhere in the initial state and has no direct wordwise cancellation with those constants. The cited papers do not constitute an exhaustive cryptanalysis of this variant, and full rounds do not prove its chosen-key security. Reduced-round ChaCha variants receive no approval here.</p>
 <p><b>Third-review verdict: (a), conditional candidate alongside AES-256.</b> The loss of permutation structure does not lower the ideal-model constant-success target. The new proof supports implementation and measurement under the stated concrete heuristic. GPU preference requires performance evidence and implementation review. The measurements completed in Section 10.4 and resolved against a GPU preference: both variants measure slower than Blake3.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md140"></a>
-Part IV — Roads not taken</h1>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md141"></a>
+Part IV — Roads not taken</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md142"></a>
 8. Protocol-specific weakening of H'</h1>
 <p>A restricted-input proof is a serious research route, but this review does not approve a weakened H'. The prior collisions are arbitrary hash-input collisions, not malicious VDPF or VDMPF keys realizing them. Failing a sufficient hash assumption does not by itself give a protocol forgery. Conversely, failing to lift the attack does not establish protocol security.</p>
 <p>The malicious client chooses both keys subject to the sibling analysis's common-material constraints. It can compute the public H and H', choose seeds and correction words, grind candidate keys, and correlate cs with hash outputs. Honest-generation pseudorandomness does not characterize this experiment. An H' leaf input is a corrected H output, internal inputs concatenate H' outputs, chain inputs mix the accumulator with corrected values, and VDMPF also hashes cs anchors. Consequently, "the inputs are XorHash outputs" does not cover every call site.</p>
@@ -406,13 +406,13 @@ Part IV — Roads not taken</h1>
 <li>Concrete query and reduction losses across full-domain evaluation, batch evaluation, and repeated instances.</li>
 </ol>
 <p>This is new protocol analysis, not a consequence of AES being a PRP or of honest H outputs appearing random. Recommend the general-CR Hirose route before investing in this weaker-assumption route. The research route becomes attractive only if a measured performance advantage justifies the additional proof work and narrower deployment contract. Its current status is <b>FEASIBLE via protocol-specific analysis only as an open research direction, with no security approval</b>.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md142"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md143"></a>
 9. What the cited reference implementation actually computes</h1>
 <p>The source inspected for this review is <span class="tt">sachaservan/vdpf/src/mmo.c</span>, pinned to its latest file-changing commit <span class="tt">7c966eadd932ffcd06c996b165dd000965ece88b</span> [REF]. <span class="tt">initMMOHash</span> initializes an OpenSSL <span class="tt">EVP_aes_128_ctr</span> context. <span class="tt">mmoHash4to4</span> encrypts four input blocks with that context and then XORs those same input blocks into the output. With non-overlapping input and output buffers and a given starting context state sigma, CTR encryption has the form <span class="tt">Enc_sigma(X) = X XOR S_sigma</span>. Therefore the function returns <span class="tt">S_sigma</span>, independently of X, and advances the context. The two-stage <span class="tt">mmoHash2to4</span> similarly cancels its plaintexts, returning four successive keystream blocks. These are local algebraic conclusions about the inspected functions under normal CTR semantics. They do not constitute an audit of every caller or a full protocol exploit.</p>
 <p>Different readings do not make this an endorsement of the rejected H'. As a stateful pseudorandom stream generator, its behavior can be intentional and useful. Reinitializing it with a seed derived from the input would define another function whose security depends on that derivation and its callers. Resetting it to the same key and counter before each call makes the output independent of the message at that position. Leaving it stateful makes the result depend on call history rather than only on the message. None of these observations yields the required stateless 64B-to-32B collision-resistant hash. The function names and MMO comment cannot override the selected CTR mode and the feedforward arithmetic.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md143"></a>
-Part V — Performance: estimates and measurements</h1>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md144"></a>
+Part V — Performance: estimates and measurements</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md145"></a>
 10. Performance budget and measurement limits</h1>
 <p>The repository's <span class="tt">doc/site/data.json</span> records the following <span class="tt">in_bits = 20</span>, one-key, full-domain measurements. These are operation timings per key, not timings per domain output.</p>
 <table class="markdownTable">
@@ -431,13 +431,13 @@ Part V — Performance: estimates and measurements</h1>
 </table>
 <p>The CPU records use <span class="tt">wall_time_operation</span>, and the GPU records use <span class="tt">cuda_event_operation_kernel_launches</span>. This review checks their scale and arithmetic without rerunning the benchmarks.</p>
 <p>The CPU chain's excess over DPF is about 246.56 ns per domain point. Two <span class="tt">XorHash</span> compressions and one H' compression per point give an estimated 82.19 ns per compression. The fold adds n leaf hashes and n-1 internal hashes to the 2n <span class="tt">XorHash</span> compressions, giving 4n-1 total compressions for n = 2^20. Its excess over DPF gives about 71.93 ns per compression under the same attribution. Thus the original 72-85 ns estimate has the right scale. These differences also contain correction, allocation, and memory costs, so they are estimates rather than isolated hash timings. The GPU difference likewise includes the proof pipeline and does not isolate the scalar Blake3 kernel. Changing H' alone leaves both <span class="tt">XorHash</span> compressions per point intact.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md145"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md146"></a>
 10.1 CPU costs</h2>
 <p>Use the supplied 2.0 GHz reference frequency only for the following estimates. Let S128 and S256 be the cost in cycles of a fresh AES-128 and AES-256 key schedule. Let P256 be the cycles for two AES-256 encryptions under one ready key, with their rounds interleaved where useful. The supplied 4.3-cycle AES round latency gives about 43 cycles for one AES-128 encryption and about 60.2 cycles for one AES-256 encryption. It does not give the throughput of a batch or the key-schedule cost.</p>
 <p>A four-block Davies-Meyer chain has a rough non-overlapped cost <span class="tt">4*(S128+43)</span> cycles. At S128 = 100 cycles this is 286 ns, and it still has only a 128-bit digest with a 64-bit collision level. For standard MMO the first fixed-IV schedule can be precomputed, giving <span class="tt">3*S128 + 4*43</span>, or 236 ns at that same assumption. These are cost scenarios, not measured lower bounds.</p>
 <p>The selected H' has the work budget <span class="tt">2*S256 + 4*AES256</span>, with two paired cipher calls and two dependent stages. A staged latency estimate is <span class="tt">2*S256 + 2*P256 + overhead</span> cycles. Using P256 around 60-120 cycles and an illustrative S256 = 100 cycles gives about 160-220 ns before overhead. The user's 100+ cycle estimate was for AES-128 expansion, so carrying 100 over to AES-256 is only a sensitivity example. AESKEYGENASSIST latency, alternative SubWord implementations, schedule/encryption overlap, compiler choices, and the actual CPU all matter.</p>
 <p>At 2.0 GHz the Blake3 target of 72-85 ns permits only 144-170 cycles per H' call. In the staged model, beating it requires <span class="tt">S256 + P256 + overhead/2 &lt; 72-85</span> cycles. With P256 near 60 cycles, this leaves about 12-25 cycles for a schedule before overhead. Under the supplied expensive-schedule scenario, a CPU latency win is unlikely. This arithmetic cannot exclude a better pipelined schedule or a throughput win across independent Merkle nodes. The CPU benchmark must report serial-chain latency and independent-node throughput separately. Historical AES-NI DBL benchmarks explicitly account for schedule sharing and confirm that it is a material cost [BOS11]. Their old processor measurements are not measurements of this repository's exact mapping.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md146"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md147"></a>
 10.2 GPU costs and a conditional speed budget</h2>
 <p>No isolated GPU AES-256 encryption or variable-key schedule measurement is available here. A defensible per-call budget is four AES-256 encryptions, two fresh expansions, feedforward, and temporary-state movement. The existing <span class="tt">Aes128Soft</span> implements ten-round AES-128 with schedules stored by its constructor. It is reusable implementation material, not an already implemented or timed Hirose primitive. The new function needs fourteen-round AES-256 and fresh keys for each step of each hash.</p>
 <p>A direct adaptation of the existing T-table scheme needs 52 full cipher rounds plus four final rounds per H' call. That is 832 32-bit table lookups, 64 final-round S-box lookups, and 104 S-box lookups in the two AES-256 schedules, before other operations. The total is about 1,000 indexed lookups per hash in that implementation model. Each expanded AES-256 key has 240 bytes, shared between the step's two encryptions. On-the-fly scheduling may reduce live storage. Register pressure, spills, shared-memory conflicts, and occupancy can dominate the arithmetic savings. Calling T-table AES "cheap" does not determine the cost of this variable-key workload.</p>
@@ -447,7 +447,7 @@ Part V — Performance: estimates and measurements</h1>
 <div class="line">r = 1/2: 0.403663 ms</div>
 <div class="line">r = 0: 0.321163 ms</div>
 </div><!-- fragment --><p>These are sensitivity calculations, not predictions or new measurements. The baseline alone supplies no honest absolute nanosecond estimate for a GPU Hirose call. Even removing H' cost entirely would leave H and the tree walk, giving about a 1.51x ceiling under this equal-cost attribution. For the chain, H' is only one of three proof-hash compressions per point. Thus a claim that H' alone removes 90% of EvalAll cost would confuse H' with the whole proof-hash phase.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md147"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md148"></a>
 10.3 ChaCha20 cost estimate, without new measurements</h2>
 <p>The new variant replaces four AES-256 encryptions and two expansions with four ChaCha20 block evaluations. Absence of a key schedule removes one cost, but does not imply a CPU win. An unpruned 20-round block has 80 quarter rounds, each with four additions, four XORs, and four rotations. Four blocks therefore require 320 quarter rounds, or 3,840 such word operations before initialization, feedforward, and data movement. Keeping only 16 output bytes can omit unused final stores, additions, and other proven dead operations. It does not reduce the core work to one quarter of a block.</p>
 <p>For a public scalar reference, HACL* Table 2 reports 6.37 cycles per byte for its reference ChaCha20 implementation on an Intel Xeon E5-1630 v4 at 3.70 GHz, using GCC 6.3 and 16 KiB messages [HACL17]. That table measures stream-encryption throughput with amortized setup, not four fresh-key blocks in this hash. Use its rate only for a scale calculation:</p>
@@ -456,7 +456,7 @@ Part V — Performance: estimates and measurements</h1>
 <div class="line">at the source machine&#39;s 3.70 GHz: about 441 ns</div>
 </div><!-- fragment --><p>The 256 bytes here count four full blocks of primitive work, not the 64-byte H' input or 32-byte digest. The calculation suggests hundreds of nanoseconds for scalar code, well above the 72-85 ns baseline estimate. It is neither a measurement nor a lower bound for this repository or a modern CPU. Fresh state setup, truncated stores, compiler scheduling, paired-call overlap, and two-stage dependencies can change the result. The historical paper's scalar stream rate cannot establish single-hash latency or the benefit of batching independent Merkle nodes. Use the actual same-machine baseline for adoption.</p>
 <p>On GPU, ChaCha's integer additions, XORs, and rotations avoid the T-table accesses and expanded-key storage of Section 10.2's AES implementation model. That is a reason to measure the variant. Four live 16-word states, or two states at a time with staged evaluation, can still impose substantial register and instruction costs. Occupancy and spills may reverse the expected benefit, and the unchanged Blake3 H work remains. Report isolated H' throughput, serial-chain latency, and complete proof workloads separately. The measurements have completed and are recorded in Section 10.4.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md148"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md149"></a>
 10.4 Measured primitive costs (2026-10-17)</h2>
 <p>A scratch benchmark on cs11369a (RTX A6000, sm_86, CUDA 12.6, <span class="tt">-O3 -arch=native</span>) ran the exact two-step Hirose shape of Section 7 with three E instantiations: a T-table AES-256 following the <span class="tt">Aes128Soft</span> pattern (constant-memory, shared-memory, and an interleaved shared-memory variant), the RFC 8439 ChaCha20 block function truncated to 128 bits, and the repository Blake3 compression as the baseline. Every implementation passed the FIPS-197 C.3 AES-256 and RFC 8439 Section 2.3.2 known-answer tests on host and device and agreed bit-for-bit across variants. The GPU timing evaluates one independent hash per thread over 2^20 threads with CUDA events, median of five repetitions; a contended GPU 0 and a quiet GPU 2 agreed within 4 percent. The CPU reference is one pinned Xeon Platinum 8352V core.</p>
 <table class="markdownTable">
@@ -475,9 +475,9 @@ Part V — Performance: estimates and measurements</h1>
 </table>
 <p>The ChaCha20 variant is 5.7x slower than Blake3 on the GPU and about 5x slower on the CPU; the AES-256 variants are 30x (shared or interleaved) to 210x (constant memory) slower on the GPU, and the AES-NI CPU cost of 188.9-198.6 ns confirms the Section 10.1 estimate band above the Blake3 baseline. The baseline itself runs near the throughput ceiling in this shape, so the Section 10.2 sensitivity ceiling of about 1.51x is unreachable through the H' primitive: with r at 5.7 or worse, the model's T_new exceeds the baseline outright. Limitations: an independent-hash microbenchmark is not the integrated fold kernel, and the AES-256 T-table adaptation is untuned (byte-level schedule in local memory, no bank-conflict treatment). Both gaps favor the Hirose variants, and they remain behind by the margins above.</p>
 <p>The performance gate therefore fails on both platforms: no implementation of either variant is warranted on performance grounds, and Blake3 stays as H'. The security sections stand as the record of what was analyzed and approved for measurement.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md149"></a>
-Part VI — Deployment and implementation requirements</h1>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md150"></a>
+Part VI — Deployment and implementation requirements</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md151"></a>
 11. Deployment and implementation requirements</h1>
 <p>Both parties must agree on the hash function, byte encoding, IV, accumulator, ordering, and chunking. The hash choice now distinguishes Blake3, Hirose-AES-256, and Hirose-ChaCha20. AES and ChaCha instantiate different functions even with the same IV. <span class="tt">Verify</span> compares 64 proof bytes and contains no algorithm negotiation. It cannot enforce that agreement or guarantee rejection of every cross-configuration comparison. For example, an empty VDPF chain initialized from common cs has the same proof regardless of its unused hash choice. Algorithm agreement must therefore be external to this equality check.</p>
 <table class="markdownTable">
@@ -508,7 +508,7 @@ Part VI — Deployment and implementation requirements</h1>
 </ol>
 <p>The ideal-model arguments cover black-box functional attacks, not microarchitectural leakage. Hash inputs can depend on evaluator seeds, so a table implementation must not claim constant-time behavior merely because its algorithm parameters are public.</p>
 <p>The sibling document's common-key-material condition, nonzero-cs caveat, and H collision/XOR-collision assumptions remain in force. Its Merkle-fold collision extraction applies with the new collision bound. This review does not turn the reference chain's inherited accumulation assertion into a complete induction.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md151"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md152"></a>
 11.1 ChaCha implementation checks across native CPU, CUDA, and Python/JIT</h2>
 <p>At the reviewed HEAD <span class="tt">3bcaac5</span>, the shared header is <span class="tt"><a class="el" href="chacha_8cuh.html">include/fss/prg/chacha.cuh</a></span>, not <span class="tt">include/fss/chacha.cuh</span>. Its host/device annotations provide reusable implementation structure, but <span class="tt">ChaCha::Gen</span> computes another function:</p>
 <ul>
@@ -529,9 +529,9 @@ Part VI — Deployment and implementation requirements</h1>
 <td class="markdownTableBodyNone">Python/JIT  </td><td class="markdownTableBodyNone">Make the selected variant explicit in generated types, cache/configuration identity, and compatible proof paths. Verify wheel contents and JIT include discovery if adding or moving public headers  </td></tr>
 </table>
 <p>Same-state reuse needs explicit accounting. For <span class="tt">mul = 4</span>, some repeated-key PRG states coincide with valid states of the new block function. Given its full output and initial state, an attacker can undo the PRG's XOR feedforward and apply the RFC additive feedforward. Such evaluations count as queries to the same primitive, not as an independent random function. Other constant choices and internal-state exposures remain part of Section 7.4's concrete shared-use assumption. The ideal collision proof does not constitute a joint proof of every ChaCha-based protocol component.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md152"></a>
-Part VII — Decision record</h1>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md153"></a>
+Part VII — Decision record</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md154"></a>
 12. Decision record</h1>
 <ul>
 <li><b>NOT FEASIBLE:</b> the previous split-lane H'_split at the requested security level, with or without invertible coordinate mixing or output postprocessing. Its ideal-cipher constant-success collision complexity remains Theta(2^64).</li>
@@ -541,7 +541,7 @@ Part VII — Decision record</h1>
 <li><b>FEASIBLE via protocol-specific analysis:</b> a legitimate research possibility requiring the new arguments in Section 8. No weakened-H' implementation receives approval through that route today.</li>
 </ul>
 <p><b>DOC-APPROVE.</b> This review approves this requirements analysis, the retained rejection proof, and implementation/benchmarking of both exact Section 7 variants under their respective explicit assumptions. The ChaCha approval includes the random-function proof, standard block-function encoding, and the implementation checks above. It does not certify concrete chosen-key security, direct reuse of <span class="tt">ChaCha::Gen</span>, reduced rounds, a GPU win, random-256-bit advantage bounds, or a default replacement. Blake3 remains the default. Adoption requires reviewed implementations and workload measurements.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md154"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md155"></a>
 13. References</h1>
 <ul>
 <li>[dCP22] Leo de Castro and Antigoni Polychroniadou. <em>Lightweight, Maliciously Secure Verifiable Function Secret Sharing.</em> EUROCRYPT 2022, <a href="https://eprint.iacr.org/2021/580">eprint 2021/580</a>. The protocol assumptions used here are stated in the <a class="el" href="md_doc_2vdpf__merkle__fold__security.html">sibling analysis</a>, Sections 5, 6, and 8.</li>

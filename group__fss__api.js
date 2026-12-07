@@ -1,6 +1,7 @@
 var group__fss__api =
 [
     [ "fss::ValidForInputBits", "conceptfss_1_1ValidForInputBits.html", null ],
+    [ "fss::ValidForIntegerGroup", "conceptfss_1_1ValidForIntegerGroup.html", null ],
     [ "Groupable", "conceptGroupable.html", null ],
     [ "Hashable", "conceptHashable.html", null ],
     [ "HasHash4", "conceptHasHash4.html", null ],
@@ -11,7 +12,6 @@ var group__fss__api =
     [ "HasGen8", "conceptHasGen8.html", null ],
     [ "Permutable", "conceptPermutable.html", null ],
     [ "fss::Dcf&lt; in_bits, Group, Prg, In, pred &gt;", "classfss_1_1Dcf.html", [
-      [ "Input", "classfss_1_1Dcf.html#a3d92b31a67c99479682e82562c15f436", null ],
       [ "Dcf", "classfss_1_1Dcf.html#a599ab6254077b27cc89eef2ed803ab31", null ],
       [ "Eval", "classfss_1_1Dcf.html#a16e9f5b5c6ac621cb3e9e3f746998d31", null ],
       [ "EvalAll", "classfss_1_1Dcf.html#a06f534feca9dbc342231d1975b919c41", null ],
@@ -41,7 +41,6 @@ var group__fss__api =
       [ "sigma", "structfss_1_1Dmpf_1_1Key.html#a1b2dcdbbfd5a509ca20998e15527b92f", null ]
     ] ],
     [ "fss::Dpf&lt; in_bits, Group, Prg, In &gt;", "classfss_1_1Dpf.html", [
-      [ "Input", "classfss_1_1Dpf.html#ab2c5b284989d38c173f20aa6f464e670", null ],
       [ "Dpf", "classfss_1_1Dpf.html#a76e4b8cff1add30ee10ddf1600a3a2ef", null ],
       [ "Eval", "classfss_1_1Dpf.html#a9ab2bfdfb0063b4a0102e234ab28c3e7", null ],
       [ "EvalAll", "classfss_1_1Dpf.html#ab1295ff0de6ad7e36305b0371b0136d8", null ],
@@ -61,7 +60,6 @@ var group__fss__api =
     ] ],
     [ "fss::GrottoDcf&lt; in_bits, Prg, In &gt;", "classfss_1_1GrottoDcf.html", [
       [ "Cw", "classfss_1_1GrottoDcf.html#af55817f99dc87d4658b9dc9cc192ea2c", null ],
-      [ "Input", "classfss_1_1GrottoDcf.html#a447f930ce148e075600adaf7f2805328", null ],
       [ "GrottoDcf", "classfss_1_1GrottoDcf.html#a57e69d1e9feeec6a272de5f9831c67b6", null ],
       [ "Eval", "classfss_1_1GrottoDcf.html#a2d10b98cecfdb4b98b61a0826ecf406a", null ],
       [ "EvalAll", "classfss_1_1GrottoDcf.html#a3edc7f9112c77f23f7dd700d99cfbf3c", null ],
@@ -85,6 +83,13 @@ var group__fss__api =
       [ "operator+", "classfss_1_1group_1_1Bytes.html#a422a29a60519ecce0851be5621b0f0b0", null ],
       [ "operator-", "classfss_1_1group_1_1Bytes.html#ad684edc8b9728ae19dcae3584a48e1cd", null ]
     ] ],
+    [ "fss::group::Int&lt; T &gt;", "classfss_1_1group_1_1Int.html", [
+      [ "Int", "classfss_1_1group_1_1Int.html#a365049542df17c14ca2bd449bf7fc43e", null ],
+      [ "Into", "classfss_1_1group_1_1Int.html#acd810905bbc7e7291763c730420705fa", null ],
+      [ "operator+", "classfss_1_1group_1_1Int.html#a3af0ade8adcf990798b0b4a472afa729", null ],
+      [ "operator-", "classfss_1_1group_1_1Int.html#ab515be2ebc3d60d9a2200d4970142359", null ],
+      [ "Value", "classfss_1_1group_1_1Int.html#a5fb9adfe682737b517422a6b386c55c8", null ]
+    ] ],
     [ "fss::group::Uint&lt; T, mod &gt;", "classfss_1_1group_1_1Uint.html", [
       [ "Uint", "classfss_1_1group_1_1Uint.html#a71cb8dbc7bcec4f0844131c70cf8022f", null ],
       [ "Into", "classfss_1_1group_1_1Uint.html#a7150243803107ef910a50bd743870781", null ],
@@ -93,7 +98,6 @@ var group__fss__api =
       [ "Value", "classfss_1_1group_1_1Uint.html#aebf2e54604862498b066b7e98fedeb10", null ]
     ] ],
     [ "fss::HalfTreeDpf&lt; in_bits, Group, Hash, In &gt;", "classfss_1_1HalfTreeDpf.html", [
-      [ "Input", "classfss_1_1HalfTreeDpf.html#a9d7e11177186ad022f92385644bdd71b", null ],
       [ "HalfTreeDpf", "classfss_1_1HalfTreeDpf.html#aa609268b88d0ffebde2a8e849afe65be", null ],
       [ "Eval", "classfss_1_1HalfTreeDpf.html#a1ab76217ad09da002c0a429784b0e7bc", null ],
       [ "EvalAll", "classfss_1_1HalfTreeDpf.html#a1e4dc4f3443f01dce5a12048b10cdf6a", null ],
@@ -109,7 +113,7 @@ var group__fss__api =
     ] ],
     [ "fss::HalfTreeGrottoDcf&lt; in_bits, Hash, In &gt;", "classfss_1_1HalfTreeGrottoDcf.html", [
       [ "Cw", "classfss_1_1HalfTreeGrottoDcf.html#a6ddda3f347f47378f3ecd0675b6077e3", null ],
-      [ "Input", "classfss_1_1HalfTreeGrottoDcf.html#a2d642bdf6ed470ed00e4fd96177ef924", null ],
+      [ "HalfTreeGrottoDcf", "classfss_1_1HalfTreeGrottoDcf.html#a4874f7781a896f5d30dd5a22535ae612", null ],
       [ "Eval", "classfss_1_1HalfTreeGrottoDcf.html#ae193fc71d9a0d25684da135ca63995c0", null ],
       [ "EvalAll", "classfss_1_1HalfTreeGrottoDcf.html#a8f2634141c77d44d02c0eed05ce347cc", null ],
       [ "EvalAllGpu", "classfss_1_1HalfTreeGrottoDcf.html#a9fd04a0ee6d72c1f304f79cc9d193d2f", null ],
@@ -133,7 +137,6 @@ var group__fss__api =
       [ "Hash", "classfss_1_1hash_1_1Aes128Ccr.html#a215e7fbfafff52420db6ceed440ad884", null ]
     ] ],
     [ "fss::PackedHalfTreeDpf&lt; in_bits, out_bits, Hash, In &gt;", "classfss_1_1PackedHalfTreeDpf.html", [
-      [ "Input", "classfss_1_1PackedHalfTreeDpf.html#ace58bb680f3b6935e2bacb349dabaede", null ],
       [ "PackedHalfTreeDpf", "classfss_1_1PackedHalfTreeDpf.html#a6e9d76fc9a6086eaa381bcb0fc44e198", null ],
       [ "Eval", "classfss_1_1PackedHalfTreeDpf.html#a42ff190656051763712ccf1e1ff4c725", null ],
       [ "EvalAll", "classfss_1_1PackedHalfTreeDpf.html#a5a072c186e290612283b8a019fb181d9", null ],
@@ -172,7 +175,6 @@ var group__fss__api =
       [ "sigma", "structfss_1_1Vdmpf_1_1Key.html#a0fd598b915dc4338c9f3160dbf5efd6a", null ]
     ] ],
     [ "fss::Vdpf&lt; in_bits, Group, Prg, XorHash, Hash, In &gt;", "classfss_1_1Vdpf.html", [
-      [ "Input", "classfss_1_1Vdpf.html#a29a6a4a202f44c4a737287657dc28ac4", null ],
       [ "Vdpf", "classfss_1_1Vdpf.html#a312305af5f82b496991bec778821f32c", null ],
       [ "BatchEval", "classfss_1_1Vdpf.html#a7968ecd797540944400aa14085842246", null ],
       [ "BatchEvalMerkle", "classfss_1_1Vdpf.html#abe410ae2bd188d9bc5c5225bdbcae10d", null ],

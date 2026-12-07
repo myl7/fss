@@ -117,12 +117,6 @@ Classes</h2></td></tr>
 <tr class="memitem:Cw" id="r_Cw"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfss_1_1HalfTreeDpf_1_1Cw.html">Cw</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Correction word.  <a href="structfss_1_1HalfTreeDpf_1_1Cw.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
-Public Types</h2></td></tr>
-<tr class="memitem:a9d7e11177186ad022f92385644bdd71b" id="r_a9d7e11177186ad022f92385644bdd71b"><td class="memItemLeft" align="right" valign="top"><a id="a9d7e11177186ad022f92385644bdd71b" name="a9d7e11177186ad022f92385644bdd71b"></a>
-using&#160;</td><td class="memItemRight" valign="bottom"><b>Input</b> = In</td></tr>
-<tr class="memdesc:a9d7e11177186ad022f92385644bdd71b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The caller-facing input-domain type. <br /></td></tr>
-</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:aa609268b88d0ffebde2a8e849afe65be" id="r_aa609268b88d0ffebde2a8e849afe65be"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa609268b88d0ffebde2a8e849afe65be">HalfTreeDpf</a> (Hash hash, int4 instance_seed)</td></tr>
@@ -160,7 +154,7 @@ requires (ValidForInputBits&lt;In, in_bits&gt; &amp;&amp; <a class="el" href="co
 class fss::HalfTreeDpf&lt; in_bits, Group, Hash, In &gt;</div><p>2-party DPF scheme using the Half-Tree construction. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">in_bits</td><td><a class="el" href="#a9d7e11177186ad022f92385644bdd71b" title="The caller-facing input-domain type.">Input</a> domain bit size. </td></tr>
+    <tr><td class="paramname">in_bits</td><td>Input domain bit size. </td></tr>
     <tr><td class="paramname">Group</td><td>Type for the output domain. See <a class="el" href="conceptGroupable.html" title="Group interface.">Groupable</a>. </td></tr>
     <tr><td class="paramname">Hash</td><td>Unary CCR hash backend. See <a class="el" href="conceptCcrHashable.html" title="Circular-correlation-robust (CCR) hash interface for HalfTree schemes.">CcrHashable</a>. </td></tr>
     <tr><td class="paramname">In</td><td>Type for the input domain. From uint8_t to __uint128_t.</td></tr>
